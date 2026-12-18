@@ -118,6 +118,7 @@ h2 { font-size: clamp(1.5rem, 2.7vw, 2.3rem); }
 .study-example :is(th, td) { padding: .5rem .55rem; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
 .study-example thead { background: var(--tint); }
 .study-example tbody th { color: var(--green); font-weight: 650; }
+.example-cell-label { display: none; }
 .example-figure { margin: 1rem 0; }
 .example-figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
 .example-figure figcaption { margin-top: .45rem; color: var(--muted); font-size: .875rem; }
@@ -211,6 +212,19 @@ h2 { font-size: clamp(1.5rem, 2.7vw, 2.3rem); }
   .study-example :is(th, td) { padding-inline: .33rem; }
   .lesson-nav { grid-template-columns: minmax(0, 1fr); }
   .next-lesson { grid-column: 1; text-align: left; }
+}
+
+@media (max-width: 480px) {
+  .study-example .example-table-wide { position: relative; display: block; }
+  .example-table-wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .example-table-wide tbody { display: grid; gap: .55rem; }
+  .example-table-wide tbody tr { display: grid; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+  .study-example .example-table-wide :is(th, td) { padding: .45rem .55rem; overflow-wrap: break-word; }
+  .example-table-wide tbody th { display: block; background: var(--tint); }
+  .example-table-wide tbody td { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: baseline; gap: .4rem; }
+  .example-table-wide tbody td:last-child { border-bottom: 0; }
+  .example-table-wide td > span:last-child { text-align: right; }
+  .example-table-wide .example-cell-label { display: block; font-weight: 650; }
 }
 
 @media (max-width: 540px) and (min-height: 420px) {

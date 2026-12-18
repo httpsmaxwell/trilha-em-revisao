@@ -193,11 +193,20 @@ function exampleTable({ colunas, linhas }, id) {
   if (!colunas?.length || !linhas?.length || linhas.some((row) => row.length !== colunas.length)) {
     throw new Error(`Tabela de exemplo incompleta: ${id}`);
   }
-  const headers = colunas.map((column) => `<th scope="col">${escape(column)}</th>`).join('');
-  const rows = linhas.map(([label, ...values]) =>
-    `<tr><th scope="row">${escape(label)}</th>${values.map((value) => `<td>${escape(value)}</td>`).join('')}</tr>`
-  ).join('');
-  return `<table aria-labelledby="exemplo-ilustrativo"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
+  const wide = colunas.length >= 4;
+  // Preserve table semantics when narrow screens lay each row out as a card.
+  const role = (name) => wide ? ` role="${name}"` : '';
+  const headers = colunas.map((column) => `<th scope="col"${role('columnheader')}>${escape(column)}</th>`).join('');
+  const rows = linhas.map(([label, ...values]) => {
+    const cells = values.map((value, index) => {
+      const content = wide
+        ? `<span class="example-cell-label" aria-hidden="true">${escape(colunas[index + 1])}</span><span>${escape(value)}</span>`
+        : escape(value);
+      return `<td${role('cell')}>${content}</td>`;
+    }).join('');
+    return `<tr${role('row')}><th scope="row"${role('rowheader')}>${escape(label)}</th>${cells}</tr>`;
+  }).join('');
+  return `<table${wide ? ' class="example-table-wide"' : ''}${role('table')} aria-labelledby="exemplo-ilustrativo"><thead${role('rowgroup')}><tr${role('row')}>${headers}</tr></thead><tbody${role('rowgroup')}>${rows}</tbody></table>`;
 }
 
 function externalSource([name, url, lang]) {
