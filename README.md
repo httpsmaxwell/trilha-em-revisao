@@ -11,7 +11,7 @@ npm run preview
 
 A prévia usa `http://127.0.0.1:4173/`. Também é possível abrir `dist/index.html` diretamente no navegador. O build usa Node.js e gera em `dist/` os arquivos que podem ser hospedados como site estático.
 
-O [mapa editorial](mapa-de-aulas-e-assuntos.md) alimenta a cronologia e o índice. Os títulos, termos de pesquisa e ressalvas por aula ficam em [aulas.mjs](aulas.mjs).
+O [mapa editorial](mapa-de-aulas-e-assuntos.md) alimenta a cronologia e o índice. Os títulos, termos e ressalvas por aula ficam em [aulas.mjs](aulas.mjs). As explicações curtas e as fontes públicas ficam em [orientacoes.mjs](orientacoes.mjs), na mesma ordem dos tópicos da aula. O build exige uma orientação por tópico e pelo menos uma fonte HTTPS por aula.
 
 ## Ilustrações da versão anterior
 

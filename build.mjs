@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { aulas } from './aulas.mjs';
+import { fontesDaAula, orientacoes } from './orientacoes.mjs';
 
 const source = await readFile(new URL('./mapa-de-aulas-e-assuntos.md', import.meta.url), 'utf8');
 const [timeline, index] = source.split('## Índice por assunto');
@@ -15,8 +16,15 @@ const lessons = [...timeline.matchAll(/^\| <a id="(aula-\d+)"><\/a>.*$/gm)].map(
   if (!modules.has(key)) modules.set(key, { key: key === 'Inaugural' ? 'inaugural' : key, title: name ? `Módulo ${key} · ${name}` : 'Aula inaugural', lessons: [] });
   const module = modules.get(key);
   const [slug, title, topics, note] = aulas[id];
-  if (!topics.length) throw new Error(`Aula sem assuntos: ${id}`);
-  const lesson = { id, date, flags, module, slug, title, topics, note };
+  const study = orientacoes[id];
+  const sources = fontesDaAula(id);
+  if (!topics.length || study?.length !== topics.length || study.some((text) => !text.trim())) {
+    throw new Error(`Aula sem uma orientação por assunto: ${id}`);
+  }
+  if (!sources?.length || sources.some((source) => !source?.[0] || !source[1]?.startsWith('https://'))) {
+    throw new Error(`Aula sem fontes públicas válidas: ${id}`);
+  }
+  const lesson = { id, date, flags, module, slug, title, topics, note, study, sources };
   module.lessons.push(lesson);
   return lesson;
 });
@@ -51,13 +59,13 @@ function search(label, placeholder) {
 
 const moduleLinks = [...modules.values()].map((module) => `<li><a href="#${moduleId(module)}">${escape(module.title)}</a></li>`).join('');
 const groups = [...modules.values()].map((module) => {
-  const rows = module.lessons.map((lesson) => `<li id="${lesson.id}" class="lesson-row" data-entry data-keywords="${escape(module.title)} ${lesson.date}/2026"><div class="lesson-date">${timed(lesson)}</div><div><h3>${link(lesson)}</h3><ul class="topic-preview" aria-label="Assuntos">${lesson.topics.map((topic) => `<li>${escape(topic)}</li>`).join('')}</ul></div></li>`).join('');
+  const rows = module.lessons.map((lesson) => `<li id="${lesson.id}" class="lesson-row" data-entry data-keywords="${escape([module.title, `${lesson.date}/2026`, ...lesson.study].join(' '))}"><div class="lesson-date">${timed(lesson)}</div><div><h3>${link(lesson)}</h3><ul class="topic-preview" aria-label="Assuntos">${lesson.topics.map((topic) => `<li>${escape(topic)}</li>`).join('')}</ul></div></li>`).join('');
   const transition = module.key === '07' ? `<p class="transition-note">O fechamento da DRE está na aula de 02/12, na transição para SQL. ${link(byId.get('aula-1202'))}</p>` : '';
   return `<section class="module" id="${moduleId(module)}" data-group aria-labelledby="${moduleId(module)}-title"><h2 id="${moduleId(module)}-title">${escape(module.title)}</h2><ol class="lesson-list">${rows}</ol>${transition}</section>`;
 }).join('');
 const subjectRows = subjects.map(({ name, lessons: matches }, i) => `<li id="assunto-${i + 1}" data-entry><details><summary>${escape(name)}</summary><ul>${matches.map((lesson) => `<li>${timed(lesson)} ${link(lesson)}</li>`).join('')}</ul></details></li>`).join('');
 const notes = '† Tema ou data estimados. ‡ Divergência entre calendário e materiais.';
-const home = page('Trilha em Revisão · Análise de Dados', `<header class="intro"><h1>O que vimos em cada aula</h1><p>Trilha de Análise de Dados do INDT · Setembro a dezembro de 2026</p></header>
+const home = page('Trilha em Revisão · Análise de Dados', `<header class="intro"><h1>O que vimos em cada aula</h1><p>Trilha de Análise de Dados do INDT · Setembro a dezembro de 2026</p><p>Abra uma aula para entender os tópicos e encontrar fontes para estudar.</p></header>
 <div class="catalog"><nav class="module-nav" aria-label="Módulos"><h2>Módulos</h2><ul>${moduleLinks}</ul></nav><div class="catalog-main">
 <section id="aulas" data-filter aria-label="Aulas por módulo">${search('Buscar aulas', 'Data, módulo ou termo, como SQL')}<p data-empty hidden role="status">Nenhuma aula encontrada.</p><p class="meta notes">${notes}</p>${groups}</section>
 <section class="subject-section" id="assuntos" data-filter><h2>Índice por assunto</h2>${search('Buscar assuntos', 'Um termo, como ETL ou JOIN')}<p data-empty hidden role="status">Nenhum assunto encontrado.</p><ul class="subjects">${subjectRows}</ul></section></div></div>`, true);
@@ -71,9 +79,12 @@ for (const [position, lesson] of lessons.entries()) {
   const neighbors = [lessons[position - 1], lessons[position + 1]].map((neighbor, i) => neighbor ? `<div><span class="meta">${i ? 'Próxima aula' : 'Aula anterior'} · ${neighbor.date}</span><br>${link(neighbor)}</div>` : '').join('');
   const note = lesson.note || [lesson.flags.includes('†') && 'A data ou o vínculo com o tema foi estimado.', lesson.flags.includes('‡') && 'Há divergência entre a data nos materiais e a cronologia do curso.'].filter(Boolean).join(' ');
   const moduleTitle = lesson.id === 'aula-1202' ? 'Transição do Módulo 07 para o Módulo 08' : lesson.module.title;
+  const topics = lesson.topics.map((topic, i) => `<li><h3>${escape(topic)}</h3><p>${escape(lesson.study[i])}</p></li>`).join('');
+  const sources = lesson.sources.map(([name, url]) => `<li><a href="${escape(url)}">${escape(name)}</a></li>`).join('');
   const article = `<article class="article"><nav class="breadcrumbs" aria-label="Localização"><a href="./index.html#aulas">Aulas</a><span aria-hidden="true">/</span><a href="./index.html#${moduleId(lesson.module)}">${escape(moduleTitle)}</a></nav>
 <header class="article-heading"><p class="meta">${timed(lesson, true)}</p><h1>${escape(lesson.title)}</h1>${note ? `<p class="meta">${escape(note)}</p>` : ''}</header>
-<section aria-labelledby="assuntos-aula"><h2 id="assuntos-aula">Assuntos da aula</h2><ul class="topic-list">${lesson.topics.map((topic) => `<li>${escape(topic)}</li>`).join('')}</ul></section>
+<section aria-labelledby="assuntos-aula"><h2 id="assuntos-aula">Assuntos da aula</h2><ul class="topic-list">${topics}</ul></section>
+<section class="related study-sources" aria-labelledby="fontes-estudo"><h2 id="fontes-estudo">Para aprofundar</h2><ul>${sources}</ul></section>
 ${related.length ? `<section class="related" aria-labelledby="relacionados"><h2 id="relacionados">Veja também no índice</h2><ul>${related.join('')}</ul></section>` : ''}
 <nav class="lesson-nav" aria-label="Sequência de aulas">${neighbors}</nav></article>`;
   await writeFile(new URL(`${lesson.slug}.html`, output), page(`${lesson.title} · Trilha em Revisão`, article));
