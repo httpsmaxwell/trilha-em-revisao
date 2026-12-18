@@ -1,6 +1,6 @@
 # Trilha em Revisão
 
-Índice de estudos da Trilha de Análise de Dados do INDT. As 38 aulas estão agrupadas por módulo e data, com listas de assuntos para pesquisa.
+Guia de revisão da Trilha de Análise de Dados do INDT. A capa reúne aulas por módulo, o índice por assunto e as etapas futuras. O catálogo registra as fontes do curso e o cronograma guarda o progresso no navegador.
 
 ## Rodar localmente
 
@@ -11,7 +11,13 @@ npm run preview
 
 A prévia usa `http://127.0.0.1:4173/`. Também é possível abrir `dist/index.html` diretamente no navegador. O build usa Node.js e gera em `dist/` os arquivos que podem ser hospedados como site estático.
 
-O [mapa editorial](mapa-de-aulas-e-assuntos.md) alimenta a cronologia e o índice. Os títulos, termos e ressalvas por aula ficam em [aulas.mjs](aulas.mjs). As explicações curtas e as fontes públicas ficam em [orientacoes.mjs](orientacoes.mjs), na mesma ordem dos tópicos da aula. O build exige uma orientação por tópico e pelo menos uma fonte HTTPS por aula.
+## Atualizar o conteúdo
+
+1. Para adicionar uma aula, inclua uma linha cronológica no [mapa editorial](mapa-de-aulas-e-assuntos.md), com ID único, data, modalidade, módulo, resumo e códigos de referência. Acrescente sua entrada em [aulas.mjs](aulas.mjs) com um slug único e estável. No mesmo mapa, vincule o ID aos assuntos correspondentes.
+2. Registre as explicações e fontes externas em [orientacoes.mjs](orientacoes.mjs). Cada tópico deve ter uma explicação na posição correspondente, e cada aula deve ter pelo menos uma fonte pública HTTPS.
+3. Para adicionar uma referência, inclua um código novo em [referencias.json](referencias.json) com título, tipo, módulo e os metadados públicos disponíveis. Use esse código no mapa ou em [revisao.mjs](revisao.mjs). O build verifica se o código citado existe. Os vínculos por tópico são opcionais e exigem evidência específica no material.
+4. Em [revisao.mjs](revisao.mjs), atualize as ressalvas, a data de corte e o cronograma conforme a fonte. Preserve os IDs dos itens de revisão existentes para manter as marcações já salvas. Use o módulo **08** para a transição de 02/12, com um único registro na cronologia.
+5. Rode `npm run build` e confira a prévia. O Netlify publica `dist/` a cada push na branch `main`.
 
 ## Ilustrações da versão anterior
 

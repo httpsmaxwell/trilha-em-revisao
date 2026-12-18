@@ -22,13 +22,13 @@ As 38 datas vão de 14/09 a 16/12/2026. **†** indica data ou associação entr
 | <a id="aula-1009"></a>09/10 † | Online | 03 | Gravação datada. Fórmulas, preparação de bases e indicadores como tópicos prováveis. | R26, R32 |
 | <a id="aula-1014"></a>14/10 † | Presencial | 03 | Dashboard de vendas, KPIs, gráficos e narrativa visual. | R27 |
 | <a id="aula-1016"></a>16/10 ‡ | Online | 03 | Dashboard de logística, veículos, fretes, manutenção e composição visual do painel. | R28–R31 |
-| <a id="aula-1019"></a>19/10 † | Presencial | 04 · Power Query | Obter dados, ETL, editor, etapas aplicadas, tipos, limpeza inicial e atualização. | R33–R35, R43 |
+| <a id="aula-1019"></a>19/10 † | Presencial | 04 · Power Query e ETL | Obter dados, ETL, editor, etapas aplicadas, tipos, limpeza inicial e atualização. | R33–R35, R43 |
 | <a id="aula-1021"></a>21/10 † | Presencial | 04 | Transformações, erros e nulos, divisão e mescla de colunas, agrupamento, colunas condicionais e merge. | R34, R43 |
 | <a id="aula-1023"></a>23/10 | Online | 04 | Exercício de limpeza, tipos, filtros, agrupamentos e transformações encadeadas. | R36–R37 |
 | <a id="aula-1026"></a>26/10 † | Presencial | 04 | Append, pivot/unpivot, base tidy e projeto de vendas com fatos, dimensões e metas. | R38–R40 |
 | <a id="aula-1028"></a>28/10 † | Presencial | 04 | Modelo financeiro, plano de contas, pagamentos, recebimentos e preparação para DRE. | R41 |
 | <a id="aula-1030"></a>30/10 † ‡ | Online | 04 | Fechamento de Power Query e aplicação em projetos, com gravação de data estimada. | R42–R43 |
-| <a id="aula-1104"></a>04/11 | Presencial | 05 · Onboarding | Git e GitHub, configuração, commits, histórico, branches, merge, conflitos e colaboração. | R44–R46 |
+| <a id="aula-1104"></a>04/11 | Presencial | 05 · Onboarding / Git e GitHub | Git e GitHub, configuração, commits, histórico, branches, merge, conflitos e colaboração. | R44–R46 |
 | <a id="aula-1106"></a>06/11 | Online | 05 | Portfólio no Google Sites, apresentação de projetos e uso de cor, contraste e storytelling. | R47–R49 |
 | <a id="aula-1109"></a>09/11 | Presencial | 05 | GitHub como portfólio, perfil, repositórios e README. | R50 |
 | <a id="aula-1111"></a>11/11 | Presencial | 06 · Power BI básico | Primeiro dashboard, ETL, mapa de indicadores, KPIs, visuais e dados sintéticos. A pasta R51 reúne o dataset e o roteiro de perguntas vistos em setembro. | R51–R54, R16 |

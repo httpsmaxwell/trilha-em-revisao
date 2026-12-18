@@ -1,0 +1,852 @@
+[
+  {
+    "code": "S01",
+    "title": "Calendário de Aulas",
+    "type": "Fonte estrutural",
+    "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
+    "publication": "11/09, editado 29/09",
+    "attachment": "Calendário Trilha Análise de Dados.pdf (6 págs.)",
+    "lesson": "Calendário geral e feriados"
+  },
+  {
+    "code": "S02",
+    "title": "Cronograma de Aulas por Módulo",
+    "type": "Fonte estrutural",
+    "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
+    "publication": "29/09",
+    "attachment": "Cronograma de projeto (Google Sheets)",
+    "lesson": "Períodos dos módulos até fevereiro de 2027. A numeração diverge do Classroom."
+  },
+  {
+    "code": "S03",
+    "title": "Padrão de modalidade das aulas",
+    "type": "Fonte estrutural",
+    "lesson": "Segunda e quarta presenciais, sexta online. Padrão confirmado pelo aluno e pelo calendário S01."
+  },
+  {
+    "code": "R01",
+    "title": "Apresentação Aula Inaugural",
+    "type": "Material",
+    "module": "inaugural",
+    "attachment": "15/09",
+    "lesson": "Aula 0 - Análise de Dados.pdf (64 págs.)"
+  },
+  {
+    "code": "R02",
+    "title": "Entrega do Projeto Rua Maluca",
+    "type": "Trabalho",
+    "module": "inaugural",
+    "attachment": "sem anexo do professor visível",
+    "lesson": "14/09"
+  },
+  {
+    "code": "R03",
+    "title": "Apresentação Aula 01",
+    "type": "Material",
+    "module": "01",
+    "publication": "18/09",
+    "attachment": "Aula 01 - Carreira - Análise de Dados.pdf",
+    "lesson": "16/09 qua [inferida]"
+  },
+  {
+    "code": "R04",
+    "title": "Atividade 01 - Teste DISC",
+    "type": "Trabalho",
+    "module": "01",
+    "attachment": "anexo não visível",
+    "lesson": "16/09"
+  },
+  {
+    "code": "R05",
+    "title": "Apresentação Aula 02",
+    "type": "Material",
+    "module": "01",
+    "publication": "18/09",
+    "attachment": "Aula 02 - Análise de Dados.pdf (~52 págs.)",
+    "lesson": "18/09 sex online"
+  },
+  {
+    "code": "R06",
+    "title": "Aula 02 - Gravação (18/09/2026)",
+    "type": "Material",
+    "module": "01",
+    "publication": "18/09",
+    "attachment": "Aula Trilha Análise de Dados - Sep 18 2026.mp4",
+    "lesson": "18/09"
+  },
+  {
+    "code": "R07",
+    "title": "Atividade 03 - Laboratório de Vagas",
+    "type": "Trabalho",
+    "module": "01",
+    "attachment": "VAGA 01 - Analista de BI Jr_Pleno.pdf; VAGA 02 - Analytics Engineer Pleno.pdf; VAGA 03 - Data Scientist Pleno.pdf",
+    "lesson": "18/09"
+  },
+  {
+    "code": "R08",
+    "title": "Atividade 02 - Mapeando sua Carreira em Análise de Dados",
+    "type": "Trabalho",
+    "module": "01",
+    "attachment": "anexo não visível",
+    "lesson": "sem aula definida"
+  },
+  {
+    "code": "R09",
+    "title": "Apresentação Aula 03",
+    "type": "Material",
+    "module": "01",
+    "publication": "22/09",
+    "attachment": "Aula 03 - Currículo e Linkedin - TAD.pdf",
+    "lesson": "21/09 seg [inferida]"
+  },
+  {
+    "code": "R10",
+    "title": "Material - Modelo para Construção de Currículo",
+    "type": "Trabalho",
+    "module": "01",
+    "attachment": "modelos Google Docs PT/EN",
+    "lesson": "21/09 [inferida]"
+  },
+  {
+    "code": "R11",
+    "title": "Atividade 04 - Método STAR",
+    "type": "Trabalho",
+    "module": "01",
+    "attachment": "template DOCX",
+    "lesson": "21/09 [inferida]"
+  },
+  {
+    "code": "R12",
+    "title": "Slide Aula 01 - Pensamento Analítico x Pensamento Crítico",
+    "type": "Material",
+    "module": "02",
+    "publication": "editado 28/09",
+    "attachment": "Módulo 02 - Pensamento Analitico na Prática Aula 01.pdf",
+    "lesson": "23/09 qua [inferida]"
+  },
+  {
+    "code": "R13",
+    "title": "Lista de Atividade Aula 01",
+    "type": "Trabalho",
+    "module": "02",
+    "attachment": "Atividade Aula 01 - Pensamento Analitico do Aluno.docx",
+    "lesson": "23/09"
+  },
+  {
+    "code": "R14",
+    "title": "Slide Aula 02 - Tipos de Análises",
+    "type": "Material",
+    "module": "02",
+    "publication": "28/09",
+    "attachment": "Módulo 02 - Tipos de Análises.pdf",
+    "lesson": "25/09 sex online"
+  },
+  {
+    "code": "R15",
+    "title": "Aula 02 - Gravação (25/09/2026)",
+    "type": "Material",
+    "module": "02",
+    "publication": "26/09",
+    "attachment": "gravação, nome não visível",
+    "lesson": "25/09"
+  },
+  {
+    "code": "R16",
+    "title": "Aula 02 - Desafio On-line",
+    "type": "Material",
+    "module": "02",
+    "publication": "editado 28/09",
+    "attachment": "Script 01 - Perguntas de Negocios.pdf; dataset.xlsx",
+    "lesson": "25/09"
+  },
+  {
+    "code": "R17",
+    "title": "Atividade Aula 03 - Laboratório de Análises",
+    "type": "Trabalho",
+    "module": "02",
+    "attachment": "Laboratorio de Analises.xlsx",
+    "lesson": "28/09 seg [inferida]"
+  },
+  {
+    "code": "R18",
+    "title": "Desafio: Dono de Cafeteria em Busca de Indicadores de Meta",
+    "type": "Trabalho",
+    "module": "02",
+    "attachment": "Desafio Dono de Café Meta.pdf; Desafio_Cafeteria_Vendas_2025.xlsx",
+    "lesson": "30/09 qua [inferida]"
+  },
+  {
+    "code": "R19",
+    "title": "Aula 01 - Gravação (02/10/2026)",
+    "type": "Material",
+    "module": "03",
+    "publication": "03/10",
+    "attachment": "gravação não visível",
+    "lesson": "02/10 sex online"
+  },
+  {
+    "code": "R20",
+    "title": "Atalhos Essências do Excel",
+    "type": "Material",
+    "module": "03",
+    "publication": "02/10",
+    "attachment": "Atalhos Excel.pdf",
+    "lesson": "02/10"
+  },
+  {
+    "code": "R21",
+    "title": "Atividade Aula 01 - Preenchimento Relâmpago",
+    "type": "Material",
+    "module": "03",
+    "publication": "02/10",
+    "attachment": "2C - Situação Problema 03.xlsx",
+    "lesson": "02/10"
+  },
+  {
+    "code": "R22",
+    "title": "Atividade Aula 01 - Soma Referência 3D",
+    "type": "Material",
+    "module": "03",
+    "publication": "02/10",
+    "attachment": "2B - Situação Problema 02.xlsx",
+    "lesson": "02/10"
+  },
+  {
+    "code": "R23",
+    "title": "Atividade Aula 01 - Meu Primeiro Dashboard no Excel",
+    "type": "Trabalho",
+    "module": "03",
+    "attachment": "anexo não visível",
+    "lesson": "02/10"
+  },
+  {
+    "code": "R24",
+    "title": "Exercício Tabela Dinâmica Avançado - Aula 02",
+    "type": "Material",
+    "module": "03",
+    "publication": "05/10",
+    "attachment": "Base Exercicio Guiado.xlsx",
+    "lesson": "05/10 seg [inferida]"
+  },
+  {
+    "code": "R25",
+    "title": "Exercício de Formulas e Funções",
+    "type": "Trabalho",
+    "module": "03",
+    "attachment": "anexo não visível",
+    "lesson": "07/10 qua [inferida]"
+  },
+  {
+    "code": "R26",
+    "title": "Aula 03 (Gravação 09.10.2026)",
+    "type": "Material",
+    "module": "03",
+    "publication": "13/10",
+    "attachment": "gravação não visível",
+    "lesson": "09/10 sex"
+  },
+  {
+    "code": "R27",
+    "title": "Atividade Aula 02 - Dashboard de Vendas no Excel",
+    "type": "Trabalho",
+    "module": "03",
+    "attachment": "anexo não visível",
+    "lesson": "14/10 qua [inferida]"
+  },
+  {
+    "code": "R28",
+    "title": "Capa Dashboard",
+    "type": "Material",
+    "module": "03",
+    "publication": "16/10",
+    "attachment": "Meu Dashboard de Logistica.pptx",
+    "lesson": "16/10 sex"
+  },
+  {
+    "code": "R29",
+    "title": "Base Manutenção",
+    "type": "Material",
+    "module": "03",
+    "publication": "16/10",
+    "attachment": "Base Manutenção.xlsx",
+    "lesson": "16/10"
+  },
+  {
+    "code": "R30",
+    "title": "Base Logística",
+    "type": "Trabalho",
+    "module": "03",
+    "attachment": "CadastroVeiculos.xlsx; Fretes.xlsx",
+    "lesson": "16/10"
+  },
+  {
+    "code": "R31",
+    "title": "Aula 04 (16.10.2025)",
+    "type": "Material",
+    "module": "03",
+    "publication": "20/10",
+    "attachment": "gravação não visível; ano provável erro de digitação",
+    "lesson": "16/10"
+  },
+  {
+    "code": "R32",
+    "title": "Slide Aula Excel para Análise de Dados",
+    "type": "Material",
+    "module": "03",
+    "publication": "18/10",
+    "attachment": "Módulo 03 - Excel para Análise de Dados.pdf (125 págs.)",
+    "lesson": "apoio 02–16/10"
+  },
+  {
+    "code": "R33",
+    "title": "Obtendo Dados no Power Query",
+    "type": "Material",
+    "module": "04",
+    "publication": "21/10",
+    "attachment": "anexo não visível",
+    "lesson": "19/10 seg [inferida]"
+  },
+  {
+    "code": "R34",
+    "title": "ETL com Power Query",
+    "type": "Material",
+    "module": "04",
+    "publication": "editado 21/10",
+    "attachment": "Laboratorio Aula Power Query.xlsx",
+    "lesson": "19–21/10 [inferida]"
+  },
+  {
+    "code": "R35",
+    "title": "Obtendo Dados",
+    "type": "Material",
+    "module": "04",
+    "publication": "editado 03/12",
+    "attachment": "04_movimentacoes_xlsx_250.xlsx",
+    "lesson": "19/10 [inferida]"
+  },
+  {
+    "code": "R36",
+    "title": "Aula 02 - Atividade Transformação de Dados",
+    "type": "Material",
+    "module": "04",
+    "publication": "23/10",
+    "attachment": "Atividade Aula 02.xlsx",
+    "lesson": "23/10 sex"
+  },
+  {
+    "code": "R37",
+    "title": "Gravação Aula 02 (23/10/2026)",
+    "type": "Material",
+    "module": "04",
+    "publication": "editado 09/11",
+    "attachment": "gravação não visível",
+    "lesson": "23/10"
+  },
+  {
+    "code": "R38",
+    "title": "APPEND",
+    "type": "Material",
+    "module": "04",
+    "publication": "26/10",
+    "attachment": "2C - Relatório SP.xlsx; Exercicios Planilhas de Controle Orçamentário.xlsx",
+    "lesson": "26/10 seg [inferida]"
+  },
+  {
+    "code": "R39",
+    "title": "UNPIVOT & PIVOT",
+    "type": "Material",
+    "module": "04",
+    "publication": "26/10",
+    "attachment": "anexo não visível",
+    "lesson": "26/10 [inferida]"
+  },
+  {
+    "code": "R40",
+    "title": "PROJETO VENDAS DASHBOARD ETL+POWER QUERY+EXCEL",
+    "type": "Material",
+    "module": "04",
+    "publication": "26/10",
+    "attachment": "Vendas 2017.xlsx; Dimensões.xlsx; Metas.xlsx",
+    "lesson": "26/10 [inferida]"
+  },
+  {
+    "code": "R41",
+    "title": "Modelo de Dados Financeiro",
+    "type": "Material",
+    "module": "04",
+    "publication": "30/10",
+    "attachment": "CadastroPlanoContas.xlsx; Pagamentos.xlsx; Recebimentos.xlsx",
+    "lesson": "28/10 qua [inferida]"
+  },
+  {
+    "code": "R42",
+    "title": "Gravação da Aula 30/11/2026",
+    "type": "Material",
+    "module": "04",
+    "publication": "03/11",
+    "attachment": "gravação; título provável 30/10",
+    "lesson": "30/10 sex [inferida]"
+  },
+  {
+    "code": "R43",
+    "title": "Slide Aula Modulo 04 - Power Query para Tratamento de Dados",
+    "type": "Material",
+    "module": "04",
+    "publication": "editado 04/11",
+    "attachment": "Modulo 04 - Power Query para Tratamento de Dados.pdf",
+    "lesson": "apoio 19–30/10"
+  },
+  {
+    "code": "R44",
+    "title": "Aula 01 - Slide: Versionamento de Código",
+    "type": "Material",
+    "module": "05",
+    "publication": "04/11",
+    "attachment": "Aula-Git-INDT.pptx (1).pdf",
+    "lesson": "04/11 qua"
+  },
+  {
+    "code": "R45",
+    "title": "Aula 01 - Guias e Material",
+    "type": "Material",
+    "module": "05",
+    "publication": "04/11",
+    "attachment": "1-instalar-git.pdf; 2-conta-github.pdf; 3-conectar-git-github.pdf",
+    "lesson": "04/11"
+  },
+  {
+    "code": "R46",
+    "title": "Aula 01 - Apostilas Git",
+    "type": "Material",
+    "module": "05",
+    "publication": "04/11",
+    "attachment": "1-git-basico.pdf; 2-git-intermediario.pdf; 3-git-avancado.pdf; projeto-vendas.zip sem prévia",
+    "lesson": "04/11"
+  },
+  {
+    "code": "R47",
+    "title": "Aula 02 - Passo a Passo Google Site Portfólio",
+    "type": "Material",
+    "module": "05",
+    "publication": "06/11",
+    "attachment": "Guia de Portfólio no Google Sites.pdf",
+    "lesson": "06/11 sex"
+  },
+  {
+    "code": "R48",
+    "title": "Aula 02 - Livro de Apoio",
+    "type": "Material",
+    "module": "05",
+    "publication": "06/11",
+    "attachment": "livro A Cor dos Dados (Kate Strachnyi), PDF",
+    "lesson": "06/11"
+  },
+  {
+    "code": "R49",
+    "title": "Gravação Aula 02 (06/11/2026)",
+    "type": "Material",
+    "module": "05",
+    "publication": "09/11",
+    "attachment": "gravação não visível",
+    "lesson": "06/11"
+  },
+  {
+    "code": "R50",
+    "title": "Aula 03 - Github",
+    "type": "Material",
+    "module": "05",
+    "publication": "09/11",
+    "attachment": "Aula3-GitHub-Portfolio-INDT.pptx.pdf",
+    "lesson": "09/11 seg"
+  },
+  {
+    "code": "R51",
+    "title": "Aula 01 - Meu Primeiro Dashboard",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11",
+    "attachment": "pasta Drive com dataset.xlsx e Script 01 - Perguntas de Negocios.pdf (reaproveitados do M02)",
+    "lesson": "11/11 qua"
+  },
+  {
+    "code": "R52",
+    "title": "Aula 01 - Apostila ETL",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11",
+    "attachment": "Apostila Módulo ETL.pdf",
+    "lesson": "11/11"
+  },
+  {
+    "code": "R53",
+    "title": "Aula 01 - Mapa de Indicadores de Performance",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11, editado 11/11",
+    "attachment": "Planilha Indicadores.xlsx",
+    "lesson": "11/11"
+  },
+  {
+    "code": "R54",
+    "title": "Aula 01 - Bases para Criação de Dashboard Portfólio",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "06/11, editado 11/11",
+    "attachment": "descrição sobre gerador de dados fictícios + link externo",
+    "lesson": "11/11"
+  },
+  {
+    "code": "R55",
+    "title": "Aulas Gravadas Youtube de Apoio Power BI",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11",
+    "attachment": "vídeos de 1 min e 7 min",
+    "lesson": "apoio"
+  },
+  {
+    "code": "R56",
+    "title": "Aula 02 - Dashboard de Vendas",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11, editado 13/11",
+    "attachment": "pasta: Capa Dashboard de Vendas Power BI.pbix; Dashboard de Vendas - Descrição das Situações Problema.pdf; Planilha Indicadores.xlsx; fVendas.xlsx; dCalendario.xlsx",
+    "lesson": "13/11 sex"
+  },
+  {
+    "code": "R57",
+    "title": "Aula 02 - Fundamentos Tratamento dos Dados",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11, editado 13/11",
+    "attachment": "Aula 1 - Importando Base de Dados.zip (3,3 MB, sem prévia)",
+    "lesson": "13/11"
+  },
+  {
+    "code": "R58",
+    "title": "Aula 02 - Exercícios Power Query",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11, editado 13/11",
+    "attachment": "Aula 32 - Exercícios Power Query (Parte 1).zip (4,4 MB, sem prévia)",
+    "lesson": "13/11"
+  },
+  {
+    "code": "R59",
+    "title": "Aula 02 - Base de Dados Publicas",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "11/11, editado 13/11",
+    "attachment": "Base de Dados Publicas.docx",
+    "lesson": "13/11"
+  },
+  {
+    "code": "R60",
+    "title": "Exercício DAX Inicial",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "18/11",
+    "attachment": "dados.xlsx; DAX.txt; Q01.pbix sem prévia",
+    "lesson": "18/11 qua [inferida]"
+  },
+  {
+    "code": "R61",
+    "title": "Apostila Aula DAX",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "18/11",
+    "attachment": "Módulo 04 - Linguagem DAX.pdf",
+    "lesson": "18/11 [inferida]"
+  },
+  {
+    "code": "R62",
+    "title": "Aula DAX Academy",
+    "type": "Material",
+    "module": "06",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "18/11",
+    "attachment": "DAX Academy (2).html (4,6 MB, sem prévia)",
+    "lesson": "18/11 [inferida]"
+  },
+  {
+    "code": "R63",
+    "title": "Dados para Dashboard Fiscal Faturamento Empresa",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "23/11",
+    "attachment": "SD2_Ficticio.xlsx",
+    "lesson": "23/11 seg"
+  },
+  {
+    "code": "R64",
+    "title": "Ebook DAX Sem Medo",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "26/11",
+    "attachment": "DAX-sem-Medo-ebook.pdf (25 págs.)",
+    "lesson": "25/11 qua [inferida]"
+  },
+  {
+    "code": "R65",
+    "title": "Slide Aula Projeto Dashboard Faturamento",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "27/11",
+    "attachment": "Power_BI_na_Pratica_Slides_INDT.pptx",
+    "lesson": "27/11 sex"
+  },
+  {
+    "code": "R66",
+    "title": "Ebook Passo a Passo Dashboard Faturamento",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "27/11",
+    "attachment": "Ebook Projeto Faturamento Dashboard.pdf (77 págs.)",
+    "lesson": "27/11"
+  },
+  {
+    "code": "R67",
+    "title": "Gravação Aula (27/11/2026)",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "27/11, editado 03/12",
+    "attachment": "link Fathom, duração não visível",
+    "lesson": "27/11"
+  },
+  {
+    "code": "R68",
+    "title": "Projeto Dashboard DRE Contabilidade",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "30/11",
+    "attachment": "Ebook Projeto DRE.html sem prévia; MASCARA DRE.xlsx; CQ2010.xlsx",
+    "lesson": "30/11 seg"
+  },
+  {
+    "code": "R69",
+    "title": "Medida DAX DRE",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "30/11, editado 30/11",
+    "attachment": "código na descrição, sem anexo",
+    "lesson": "30/11"
+  },
+  {
+    "code": "R70",
+    "title": "Apresentação Projeto DRE Power BI",
+    "type": "Material",
+    "module": "07",
+    "author": "Carlos Eduardo Vollrath",
+    "publication": "02/12",
+    "attachment": "Apresentacao DRE Power BI.pptx",
+    "lesson": "02/12 qua"
+  },
+  {
+    "code": "R71",
+    "title": "Aula 01 - Guia de Instalação SQL Server",
+    "type": "Material",
+    "module": "08",
+    "publication": "02/12",
+    "attachment": "Aula01_Guia_Instalacao_SQLServer_SSMS_Contoso.pdf (19 págs.)",
+    "lesson": "02/12 qua"
+  },
+  {
+    "code": "R72",
+    "title": "Aula 01 - Banco de Dados Contoso - Microsoft",
+    "type": "Material",
+    "module": "08",
+    "publication": "02/12",
+    "attachment": "link externo Microsoft",
+    "lesson": "02/12"
+  },
+  {
+    "code": "R73",
+    "title": "Aula 01 - Parte 2 Fundamentos de Banco de Dados",
+    "type": "Material",
+    "module": "08",
+    "publication": "03/12",
+    "attachment": "Aula01_Parte2_Fundamentos_Banco_de_Dados.pdf (64 págs.)",
+    "lesson": "04/12 sex [inferida]"
+  },
+  {
+    "code": "R74",
+    "title": "Aula 01 - Mapa Mental",
+    "type": "Material",
+    "module": "08",
+    "publication": "03/12",
+    "attachment": "Aula01_Mapa_Mental.pdf (1 pág.)",
+    "lesson": "04/12 [inferida]"
+  },
+  {
+    "code": "R75",
+    "title": "Aula 01 - SELECT",
+    "type": "Material",
+    "module": "08",
+    "publication": "03/12",
+    "attachment": "Aula01_Video4_SELECT.mp4, duração não visível",
+    "lesson": "04/12 [inferida]"
+  },
+  {
+    "code": "R76",
+    "title": "Aula 02 - Tutorial Banco de Dados",
+    "type": "Material",
+    "module": "08",
+    "publication": "09/12",
+    "attachment": "sem anexo, texto sobre DBeaver",
+    "lesson": "09/12 qua [inferida]"
+  },
+  {
+    "code": "R77",
+    "title": "Aula 01 - Slide Aula Parte 1 Comandos do SQL",
+    "type": "Material",
+    "module": "08",
+    "publication": "editado 10/12",
+    "attachment": "Aula01_SQL_Analise_de_Dados.pdf (108 págs.)",
+    "lesson": "04–09/12 [inferida]"
+  },
+  {
+    "code": "R78",
+    "title": "Lista de Exercícios Aula 1 e 2",
+    "type": "Trabalho",
+    "module": "08",
+    "attachment": "Aula01_Lista_de_Exercicios.pdf (7 págs.)",
+    "lesson": "aplicação 11/12"
+  },
+  {
+    "code": "R79",
+    "title": "Aula 03 - Slide Filtrando os Dados",
+    "type": "Material",
+    "module": "08",
+    "publication": "11/12",
+    "attachment": "Aula 03 - Filtrando os Dados.pdf (73 págs.)",
+    "lesson": "11/12 sex"
+  },
+  {
+    "code": "R80",
+    "title": "Aula 03 - Vídeo Aula Passo a Passo",
+    "type": "Material",
+    "module": "08",
+    "publication": "editado 10/12",
+    "attachment": "Guia_DBeaver_Contoso_Localhost.pdf (22 págs.); MP4",
+    "lesson": "11/12"
+  },
+  {
+    "code": "R81",
+    "title": "Gravação Aula 03 (11/11/2026)",
+    "type": "Material",
+    "module": "08",
+    "publication": "editado 16/12",
+    "attachment": "link Fathom, título provável 11/12",
+    "lesson": "11/12 [inferida]"
+  },
+  {
+    "code": "R82",
+    "title": "Aula 04 - Slide Aula",
+    "type": "Material",
+    "module": "08",
+    "publication": "16/12",
+    "attachment": "Aula 04 - Agregacoes e Indicadores.pptx (74 slides)",
+    "lesson": "14/12 seg [inferida]"
+  },
+  {
+    "code": "R83",
+    "title": "Aula 04 - Vídeo Aulas",
+    "type": "Material",
+    "module": "08",
+    "publication": "16/12",
+    "attachment": "5 MP4, durações não visíveis",
+    "lesson": "14/12 [inferida]"
+  },
+  {
+    "code": "R84",
+    "title": "Aula 04 - Lista de Exercícios",
+    "type": "Material",
+    "module": "08",
+    "publication": "16/12",
+    "attachment": "Aula04_Lista_de_Exercicios.pdf (8 págs.)",
+    "lesson": "14/12 [inferida]"
+  },
+  {
+    "code": "R85",
+    "title": "Aula 04 - Mapa Mental",
+    "type": "Material",
+    "module": "08",
+    "publication": "16/12",
+    "attachment": "Aula04_Mapa_Mental.pdf (1 pág.)",
+    "lesson": "14/12 [inferida]"
+  },
+  {
+    "code": "R86",
+    "title": "Silde Aula 05",
+    "type": "Material",
+    "module": "08",
+    "publication": "16/12",
+    "attachment": "Aula 05 - Relacionamentos e JOINs.pdf (75 págs., aula 18h–22h)",
+    "lesson": "16/12 qua"
+  },
+  {
+    "code": "R87",
+    "title": "Aula 05 - Lista de Exercícios",
+    "type": "Material",
+    "module": "08",
+    "publication": "16/12",
+    "attachment": "Aula05_Lista_de_Exercicios.pdf (9 págs.)",
+    "lesson": "16/12"
+  },
+  {
+    "code": "R88",
+    "title": "Cronograma de Aulas por Módulo",
+    "type": "Material",
+    "module": "info",
+    "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
+    "publication": "29/09",
+    "attachment": "Cronograma de projeto (Sheets)",
+    "lesson": "= S02"
+  },
+  {
+    "code": "R89",
+    "title": "Calendário de Aulas",
+    "type": "Material",
+    "module": "info",
+    "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
+    "publication": "11/09, editado 29/09",
+    "attachment": "Calendário Trilha Análise de Dados.pdf (6 págs.)",
+    "lesson": "= S01"
+  },
+  {
+    "code": "R90",
+    "title": "Grupo do Whatsapp",
+    "type": "Material",
+    "module": "info",
+    "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
+    "publication": "11/09",
+    "attachment": "Convite de acesso omitido"
+  },
+  {
+    "code": "R91",
+    "title": "Formulário de Justificativa de Faltas",
+    "type": "Material",
+    "module": "info",
+    "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
+    "publication": "11/09",
+    "attachment": "Formulário externo"
+  }
+]
