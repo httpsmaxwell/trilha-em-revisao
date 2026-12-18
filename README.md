@@ -19,9 +19,17 @@ A prévia usa `http://127.0.0.1:4173/`. Também é possível abrir `dist/index.h
 4. Em [revisao.mjs](revisao.mjs), atualize as ressalvas, a data de corte e o cronograma conforme a fonte. Preserve os IDs dos itens de revisão existentes para manter as marcações já salvas. Use o módulo **08** para a transição de 02/12, com um único registro na cronologia.
 5. Rode `npm run build` e confira a prévia. O Netlify publica `dist/` a cada push na branch `main`.
 
-## Ilustrações da versão anterior
+Os complementos externos ficam em [fundamentos](complementos-fundamentos.mjs), [ferramentas](complementos-ferramentas.mjs) e [avançados](complementos-avancados.mjs), agrupados pelo ID da aula. Cada complemento tem explicações, um exemplo fictício, uma leitura do resultado e fontes públicas. Os diagramas em [diagramas-aulas.mjs](diagramas-aulas.mjs) usam os dados dos exemplos. As demais aulas exibem o JPEG cadastrado em [complementos-imagens.mjs](complementos-imagens.mjs), com legenda e texto alternativo. Os arquivos ficam em `public/imagens/aulas/`.
 
-Registro das imagens geradas para a versão anterior com explicações. O índice atual apresenta os assuntos em texto.
+## Ilustrações geradas por IA
+
+O acervo inclui 38 JPEGs produzidos com ImageGen. A direção visual e as cenas de cada aula estão em [Prompts das ilustrações](prompts-ilustracoes.md). A revisão registrada na [auditoria](auditoria-aulas/README.md) substituiu dez dessas figuras por diagramas no HTML.
+
+### Acervo das revisões anteriores
+
+- [Ramificação no Git](public/imagens/git-ramificacao.jpg). Vista de cima de uma mesa de papel marfim. Quadrados verdes representam commits em um fio escuro. Um segundo fio se separa, passa por dois commits e reencontra a linha principal. Luz natural suave, proporção 3:2, sem texto ou marcas.
+- [Contraste visual](public/imagens/contraste-visual.jpg). Dois cartões marfim com quatro barras de papel em cada um. No primeiro, os tons de verde são semelhantes. No segundo, a última barra usa verde escuro e um recorte na ponta. Texturas naturais em paleta verde e marfim, proporção 3:2, sem texto ou números.
+- [Agrupamento de registros](public/imagens/agrupar-registros.jpg). À esquerda, seis peças misturadas em uma bandeja, três verde-claras e três verde-escuras. À direita, as mesmas cores aparecem em duas colunas de três peças. Papel texturizado, luz lateral, proporção 3:2, sem texto ou números.
 
 - [Tipos de análise](public/imagens/tipos-de-analise.jpg). Prompt: “An editorial photographic still life for a premium Brazilian data literacy study guide. Overhead cafe receipt, espresso, notebook with subtle pencil line traces and small sage green translucent chart-like acrylic blocks, deep forest green desk, warm light, analog texture, meticulously composed, realistic, no legible text no letters no labels no logos. Main detail to right, dark left. Wide 3:2.”
 - [Relacionamentos e JOINs](public/imagens/relacionamentos-e-joins.jpg). Prompt: “Editorial photographic still life in same series for database relationships, overhead on pale sage green work surface. Two parallel narrow sets of ivory index cards with minimal nonverbal dot and line markings sitting side by side linked in a few places by fine vivid forest green threads, one isolated left card, visual metaphor for matching records. Slight shadows, magazine quality, no letters no words no numbers no logos. Wide landscape 3:2.”

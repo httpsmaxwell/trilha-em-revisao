@@ -2,6 +2,11 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { aulas } from './aulas.mjs';
 import { fontesDaAula, orientacoes } from './orientacoes.mjs';
 import { blocos, dataDeCorte, feriados, fontesPorTopico, horario, numerosSql, ressalvas } from './revisao.mjs';
+import { avancados } from './complementos-avancados.mjs';
+import { ferramentas } from './complementos-ferramentas.mjs';
+import { fundamentos } from './complementos-fundamentos.mjs';
+import { imagens } from './complementos-imagens.mjs';
+import { renderDiagram } from './diagramas-aulas.mjs';
 
 const source = await readFile(new URL('./mapa-de-aulas-e-assuntos.md', import.meta.url), 'utf8');
 const [timeline, index] = source.split('## Índice por assunto');
@@ -10,6 +15,7 @@ const cells = (line) => line.split('|').slice(1, -1).map((s) => s.trim());
 const references = JSON.parse(await readFile(new URL('./referencias.json', import.meta.url), 'utf8'));
 const referenceByCode = new Map(references.map((reference) => [reference.code, reference]));
 if (referenceByCode.size !== references.length) throw new Error('Códigos de referência duplicados.');
+const complementos = { ...fundamentos, ...ferramentas, ...avancados };
 const isoDate = (date) => `2026-${date.split('/').reverse().join('-')}`;
 const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' });
 
@@ -39,11 +45,21 @@ const lessons = [...timeline.matchAll(/^\| <a id="(aula-\d+)"><\/a>.*$/gm)].map(
   const [slug, title, topics, note] = aulas[id];
   const study = orientacoes[id];
   const sources = fontesDaAula(id);
+  const complement = complementos[id];
+  const image = imagens[id];
   if (!topics.length || study?.length !== topics.length || study.some((text) => !text.trim())) {
     throw new Error(`Aula sem uma orientação por assunto: ${id}`);
   }
   if (!sources?.length || sources.some((source) => !source?.[0] || !source[1]?.startsWith('https://'))) {
     throw new Error(`Aula sem fontes públicas válidas: ${id}`);
+  }
+  if (!complement?.contexto?.length || complement.contexto.some((paragraph) => !paragraph.trim()) ||
+      !complement.exemplo?.titulo?.trim() || !complement.exemplo.texto?.trim() || !complement.exemplo.leitura?.trim() || !complement.fontes?.length ||
+      complement.fontes.some(([name, url, lang]) => !name?.trim() || !url?.startsWith('https://') || !lang)) {
+    throw new Error(`Complemento incompleto: ${id}`);
+  }
+  if (!image?.alt?.trim() || !image.legenda?.trim()) {
+    throw new Error(`Ilustração sem descrição ou legenda: ${id}`);
   }
   if (fontesPorTopico[id] && fontesPorTopico[id].length !== topics.length) {
     throw new Error(`Referências por tópico fora da sequência da aula: ${id}`);
@@ -51,13 +67,19 @@ const lessons = [...timeline.matchAll(/^\| <a id="(aula-\d+)"><\/a>.*$/gm)].map(
   if (flags.length && !ressalvas[id]) throw new Error(`Ressalva sem descrição: ${id}`);
   const codes = readCodes(referenceText);
   if (!codes.length) throw new Error(`Aula sem referência no mapa: ${id}`);
-  const lesson = { id, date, flags, mode, module, slug, title, topics, note, study, sources, codes };
+  const lesson = { id, date, flags, mode, module, slug, title, topics, note, study, sources, codes, complement, image };
   module.lessons.push(lesson);
   return lesson;
 });
 const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 if (byId.size !== lessons.length || byId.size !== Object.keys(aulas).length || new Set(lessons.map(({ slug }) => slug)).size !== lessons.length) {
   throw new Error('Aulas duplicadas ou fora do mapa editorial.');
+}
+if (Object.keys(complementos).length !== lessons.length ||
+    [fundamentos, ferramentas, avancados].flatMap(Object.keys).length !== lessons.length ||
+    Object.keys(imagens).length !== lessons.length ||
+    new Set(Object.values(imagens).map(({ arquivo }) => arquivo)).size !== lessons.length) {
+  throw new Error('Cada aula deve ter seu complemento e uma ilustração própria.');
 }
 const subjects = index.split('\n').filter((line) => line.startsWith('|') && line.includes('](#aula-')).map((line) => {
   const [name, links] = cells(line);
@@ -107,7 +129,7 @@ const groups = [...modules.values()].map((module) => {
   return `<section class="module" id="${moduleId(module)}" data-group aria-labelledby="${moduleId(module)}-title" tabindex="-1"><h2 id="${moduleId(module)}-title">${escape(module.title)}</h2><ol class="lesson-list">${rows}</ol>${transition}</section>`;
 }).join('');
 const subjectRows = subjects.map(({ name, lessons: matches }, i) => `<li id="assunto-${i + 1}" data-entry><details><summary>${escape(name)}</summary><ul>${matches.map((lesson) => `<li>${timed(lesson)} ${link(lesson)}<p class="record-links"><span class="meta">Referências da aula</span> ${citations(lesson.codes)}</p></li>`).join('')}</ul></details></li>`).join('');
-const home = page('Trilha em Revisão · Análise de Dados', `<header class="intro"><h1>O que vimos em cada aula</h1><p>Trilha de Análise de Dados do INDT · Conteúdo estudado até ${dataDeCorte}</p><p>Cada aula reúne os tópicos estudados, referências do curso e explicações curtas de revisão.</p></header>
+const home = page('Trilha em Revisão · Análise de Dados', `<header class="intro"><h1>O que vimos em cada aula</h1><p>Trilha de Análise de Dados do INDT · Conteúdo estudado até ${dataDeCorte}</p><p>Cada aula reúne os tópicos estudados, referências do curso e exemplos para revisão.</p></header>
 <div class="catalog" id="aulas"><nav class="module-nav" aria-label="Módulos"><details open><summary>Módulos</summary><ul>${moduleLinks}</ul></details></nav><div class="catalog-main">
 <section data-filter="aula" aria-label="Aulas por módulo">${search('busca-aulas', 'Buscar aulas', 'Data, módulo ou termo, como SQL', lessonFilters)}<p class="meta notes">Calendário e modalidade ${citations(['S01', 'S03'])} · Horário geral, documentado no material de JOINs ${citations(['R86'])}</p>${groups}</section>
 <section class="subject-section" id="assuntos" data-filter="assunto"><h2>Índice por assunto</h2>${search('busca-assuntos', 'Buscar assuntos', 'Um termo, como ETL ou JOIN')}<ul class="subjects">${subjectRows}</ul></section>
@@ -166,9 +188,55 @@ ${reviewBlocks}
 <dialog class="reset-dialog" aria-labelledby="confirma-limpeza"><h2 id="confirma-limpeza">Limpar progresso?</h2><p>Todas as marcações de revisão deste navegador serão apagadas.</p><form method="dialog"><button class="action-button" value="cancelar" autofocus>Cancelar</button><button class="action-button" value="limpar">Limpar progresso</button></form></dialog>
 </div>`, 'cronograma', 'progresso');
 
+function exampleTable({ colunas, linhas }, id) {
+  if (!colunas && !linhas) return '';
+  if (!colunas?.length || !linhas?.length || linhas.some((row) => row.length !== colunas.length)) {
+    throw new Error(`Tabela de exemplo incompleta: ${id}`);
+  }
+  const headers = colunas.map((column) => `<th scope="col">${escape(column)}</th>`).join('');
+  const rows = linhas.map(([label, ...values]) =>
+    `<tr><th scope="row">${escape(label)}</th>${values.map((value) => `<td>${escape(value)}</td>`).join('')}</tr>`
+  ).join('');
+  return `<table aria-labelledby="exemplo-ilustrativo"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function externalSource([name, url, lang]) {
+  const portuguese = /[?/]hl=pt-BR|\/pt-br\/|dados\.gov\.br|www\.cpc\.org\.br/i.test(url);
+  const language = lang || (portuguese ? 'pt-BR' : 'en');
+  return `<li><a href="${escape(url)}" hreflang="${escape(language)}">${escape(name)}</a>${language === 'en' ? ' <span class="meta">· Inglês</span>' : ''}</li>`;
+}
+
+function renderComplement(lesson) {
+  const { contexto, exemplo, fontes } = lesson.complement;
+  const example = exampleTable(exemplo, lesson.id);
+  const { arquivo, alt, largura, altura, legenda } = lesson.image;
+  const figure = renderDiagram(lesson.id, exemplo, escape) ||
+    `<figure class="example-figure"><img src="./imagens/aulas/${escape(arquivo)}" alt="${escape(alt)}" width="${largura}" height="${altura}" loading="lazy" decoding="async"><figcaption>${escape(legenda)} <span>Imagem gerada por IA.</span></figcaption></figure>`;
+  const reading = `<p class="study-reading"><strong>Leitura do exemplo.</strong> ${escape(exemplo.leitura)}</p>`;
+  const sources = new Map();
+  for (const source of [...fontes, ...lesson.sources]) {
+    const url = new URL(source[1]);
+    // A versão do produto na consulta não transforma a mesma página em uma nova fonte.
+    url.searchParams.delete('view');
+    const key = url.href.replace(/\/$/, '');
+    if (!sources.has(key)) sources.set(key, source);
+  }
+  return `<section class="related study-sources lesson-complement" aria-labelledby="fontes-estudo">
+<h2 id="fontes-estudo">Complemento externo</h2>
+<div class="study-context">${contexto.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}</div>
+<section class="study-example" aria-labelledby="exemplo-ilustrativo"><h3 id="exemplo-ilustrativo">Exemplo ilustrado · ${escape(exemplo.titulo)}</h3><p>${escape(exemplo.texto)}</p>${figure}${example}${reading}</section>
+<h3 class="source-heading">Fontes de aprofundamento</h3><ul>${[...sources.values()].map(externalSource).join('')}</ul>
+</section>`;
+}
+
 const output = new URL('./dist/', import.meta.url);
 await mkdir(output, { recursive: true });
 for (const file of ['estilos.css', 'filtros.js', 'progresso.js']) await copyFile(new URL(`./public/${file}`, import.meta.url), new URL(file, output));
+const imageOutput = new URL('imagens/aulas/', output);
+await mkdir(imageOutput, { recursive: true });
+for (const { arquivo } of Object.values(imagens)) {
+  await copyFile(new URL(`./public/imagens/aulas/${arquivo}`, import.meta.url), new URL(arquivo, imageOutput));
+}
 await writeFile(new URL('index.html', output), home);
 await writeFile(new URL('referencias.html', output), referencePage);
 await writeFile(new URL('cronograma.html', output), reviewPage);
@@ -182,18 +250,14 @@ for (const [position, lesson] of lessons.entries()) {
     const codes = fontesPorTopico[lesson.id]?.[i];
     return `<li><h3>${escape(topic)}</h3><p>${escape(lesson.study[i])}</p>${codes ? `<p class="record-links">${citations(readCodes(codes))}</p>` : ''}</li>`;
   }).join('');
-  const sources = lesson.sources.map(([name, url]) => {
-    const portuguese = /[?/]hl=pt-BR|\/pt-br\/|dados\.gov\.br|www\.cpc\.org\.br/i.test(url);
-    return `<li><a href="${escape(url)}" hreflang="${portuguese ? 'pt-BR' : 'en'}">${escape(name)}</a>${portuguese ? '' : ' <span class="meta">· Inglês</span>'}</li>`;
-  }).join('');
   const article = `<article class="article"><nav class="breadcrumbs" aria-label="Localização"><a href="./index.html#aulas">Aulas</a><span aria-hidden="true">/</span><a href="./index.html#${moduleId(lesson.module)}">${escape(moduleTitle)}</a></nav>
 <header class="article-heading"><p class="meta">${timed(lesson, true)} · ${dayOfWeek(lesson)} · ${lesson.mode} · ${horario}${number ? ` · ${number}` : ''}</p><h1>${escape(lesson.title)}</h1>${note ? `<p class="meta">${escape(note)}</p>` : ''}</header>
-<nav class="article-links" aria-label="Nesta aula"><a href="#assuntos-aula">Tópicos</a><a href="#referencias-aula">Referências</a><a href="#fontes-estudo">Complemento externo</a>${related.length ? '<a href="#relacionados">Relacionados</a>' : ''}<a href="#sequencia">Sequência</a></nav>
+<nav class="article-links" aria-label="Nesta aula"><a href="#assuntos-aula">Tópicos</a><a href="#referencias-aula">Referências</a><a href="#fontes-estudo">Complemento externo</a><a href="#exemplo-ilustrativo">Exemplo ilustrado</a>${related.length ? '<a href="#relacionados">Relacionados</a>' : ''}<a href="#sequencia">Sequência</a></nav>
 <section class="lesson-references" aria-labelledby="referencias-aula"><h2 id="referencias-aula">Referências da aula</h2><p class="record-links">${citations(lesson.codes)}</p><p class="meta">Calendário e modalidade ${citations(['S01', 'S03'])} · Horário geral ${citations(['R86'])}</p></section>
 <section aria-labelledby="assuntos-aula"><h2 id="assuntos-aula">Assuntos da aula</h2><ul class="topic-list">${topics}</ul></section>
-<section class="related study-sources" aria-labelledby="fontes-estudo"><h2 id="fontes-estudo">Complemento externo</h2><ul>${sources}</ul></section>
+${renderComplement(lesson)}
 ${related.length ? `<section class="related" aria-labelledby="relacionados"><h2 id="relacionados">Assuntos relacionados</h2><ul>${related.join('')}</ul></section>` : ''}
 <nav class="lesson-nav" id="sequencia" aria-label="Sequência de aulas">${neighbors}</nav></article>`;
   await writeFile(new URL(`${lesson.slug}.html`, output), page(`${lesson.title} · Trilha em Revisão`, article));
 }
-console.log(`${lessons.length} aulas em ${modules.size - 1} módulos e uma aula inaugural, com ${subjects.length} assuntos, ${references.length} referências e ${blocos.length} blocos de revisão.`);
+console.log(`${lessons.length} aulas com complementos em ${modules.size - 1} módulos e uma aula inaugural, com ${subjects.length} assuntos, ${references.length} referências, ${blocos.length} blocos de revisão e ${Object.keys(imagens).length} ilustrações.`);

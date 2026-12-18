@@ -108,6 +108,37 @@ h2 { font-size: clamp(1.5rem, 2.7vw, 2.3rem); }
 .related { margin-top: 1.6rem; }
 .related ul { padding-left: 1.4rem; margin: .55rem 0 0; }
 .study-sources li + li { margin-top: .28rem; }
+.lesson-complement { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.study-context { margin-top: .75rem; max-width: 66ch; }
+.study-context p + p { margin-top: .65rem; }
+.study-example { margin-top: 1rem; padding: .95rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.study-example h3, .source-heading { font-size: 1rem; line-height: 1.4; }
+.study-example p { margin-top: .4rem; max-width: 66ch; }
+.study-example table { width: 100%; margin-top: .7rem; border-collapse: collapse; font-size: .875rem; line-height: 1.4; text-align: left; }
+.study-example :is(th, td) { padding: .5rem .55rem; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.study-example thead { background: var(--tint); }
+.study-example tbody th { color: var(--green); font-weight: 650; }
+.example-figure { margin: 1rem 0; }
+.example-figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.example-figure figcaption { margin-top: .45rem; color: var(--muted); font-size: .875rem; }
+.example-figure figcaption span { display: block; }
+.study-example .study-reading { margin-top: .85rem; }
+.example-diagram { padding: .9rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+.example-diagram h4 { margin: 0; font-size: .95rem; }
+.example-diagram ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.diagram-group { margin-top: .75rem; }
+.diagram-group h4 { color: var(--muted); font-size: .875rem; }
+.diagram-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .5rem; font-size: .875rem; }
+.diagram-track { grid-column: 1 / -1; height: .75rem; background: var(--tint); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.diagram-track span { display: block; margin-inline-start: var(--bar-start); width: var(--bar-size); height: 100%; background: var(--green); }
+.diagram-bar:nth-child(even) .diagram-track span { background: repeating-linear-gradient(135deg, var(--green) 0 4px, #527663 4px 8px); }
+.diagram-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; }
+.diagram-cards > li { padding: .55rem .65rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); overflow-wrap: anywhere; }
+.diagram-cards li + li { margin-top: 0; }
+.diagram-cards strong { display: block; color: var(--green); }
+.diagram-cards p { margin-top: .25rem; font-size: .875rem; }
+.diagram-cards ol { margin: .35rem 0 0; padding-inline-start: 1.25rem; font-size: .875rem; }
+.source-heading { margin-top: 1.25rem; }
 .lesson-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.75rem; }
 .lesson-nav a { display: grid; align-content: start; gap: .15rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); text-decoration: none; }
 .lesson-nav a:hover { border-color: var(--green); background: var(--tint); }
@@ -175,6 +206,9 @@ h2 { font-size: clamp(1.5rem, 2.7vw, 2.3rem); }
   .top nav { justify-content: space-between; gap: 0; }
   .top nav a { padding-inline: .12rem; font-size: .875rem; }
   .article-links a { padding-inline: .45rem; }
+  .study-example { padding-inline: .65rem; }
+  .study-example table { table-layout: fixed; }
+  .study-example :is(th, td) { padding-inline: .33rem; }
   .lesson-nav { grid-template-columns: minmax(0, 1fr); }
   .next-lesson { grid-column: 1; text-align: left; }
 }
