@@ -2,6 +2,8 @@
 
 Avaliação das 38 páginas de aula da versão local ilustrada. Cada relatório registra o conteúdo, a tabela do exemplo, a imagem efetiva, a relação entre os três e ações para o próximo upgrade.
 
+O [relatório da avaliação do Muse](avaliacao-muse.md) documenta as melhorias posteriores de busca, navegação, referências e mídia. O [inventário de links externos](links-externos.md) detalha os testes por endereço.
+
 ## Revisão aplicada na versão local
 
 - As nove aulas prioritárias passaram a usar diagramas elaborados com os valores e resultados dos exemplos. O mesmo foi feito na aula de transformações encadeadas de 23/10 para distinguir os três pedidos de entrada, o cancelamento e a soma por loja.

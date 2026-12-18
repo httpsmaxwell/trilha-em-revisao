@@ -1,5 +1,10 @@
 export const dataDeCorte = '16/12/2026';
 export const horario = '18h às 22h';
+export const calendarioPrevisto = {
+  aula: '18/12/2026',
+  modalidade: 'Online',
+  recessoAPartirDe: '21/12/2026',
+};
 export const feriados = [
   { date: '12/10', module: '03' },
   { date: '02/11', module: '04' },
@@ -26,12 +31,12 @@ export const ressalvas = {
   'aula-1030': 'Data da gravação e vínculo com o fechamento estimados. O título cita 30/11 e a publicação ocorreu em 03/11.',
   'aula-1111': 'A pasta do primeiro dashboard repete o conjunto de dados e o roteiro de perguntas do Módulo 02. O ETL, os indicadores e as bases de portfólio têm materiais próprios.',
   'aula-1113': 'Vínculo estimado com a aula de 13/11 pelos materiais publicados em 11/11 e editados em 13/11.',
-  'aula-1116': 'Modelagem e introdução a medidas são temas inferidos. O calendário registra o encontro e a análise não encontrou material datado.',
+  'aula-1116': 'Tema inferido, sem material direto identificado. O calendário registra o encontro. Modelagem e introdução a medidas são assuntos sugeridos pela sequência do módulo.',
   'aula-1118': 'Vínculo estimado entre a aula e os materiais de DAX publicados em 18/11.',
   'aula-1125': 'Tema inferido do ebook de DAX publicado em 26/11. A análise não encontrou gravação ou slide de 25/11.',
-  'aula-1202': 'Encontro de transição entre Power BI avançado e SQL. A apresentação de DRE e a preparação do ambiente aparecem em um único registro.',
+  'aula-1202': 'Encontro de transição entre Power BI avançado e SQL. A apresentação de DRE e a preparação do ambiente compõem uma única aula, contada no Módulo 08.',
   'aula-1204': 'Aula 01 provável, pelos materiais publicados em 03/12. A data de apresentação desse conteúdo é inferida.',
-  'aula-1207': 'Possível continuidade da Aula 01. Os materiais de fundamentos servem como apoio e a análise não encontrou arquivo datado deste encontro.',
+  'aula-1207': 'Tema inferido, sem material direto datado. Os materiais de fundamentos servem de apoio para revisar a possível continuidade da Aula 01.',
   'aula-1209': 'Aula 02 provável. O tutorial do DBeaver foi publicado em 09/12, o que favorece esta atribuição em relação a 07/12.',
   'aula-1211': 'Divergência no título da gravação. O título cita 11/11 e os demais materiais apontam para 11/12.',
   'aula-1214': 'Aula 04 provável em 14/12. Os materiais trazem essa numeração e foram publicados em 16/12.',
@@ -130,3 +135,34 @@ export const blocos = [
     ['joins', 'Chaves, cardinalidade, tipos de JOIN e duplicidade', 'R86 R87'],
   ]],
 ];
+
+// Aulas de revisão por tema, em ordem de data. O vínculo orienta o estudo.
+export const aulasPorTema = {
+  'inaugural-percurso': ['aula-0914'],
+  'inaugural-atuacao': ['aula-0914'],
+  '01-mercado': ['aula-0916', 'aula-0918'],
+  '01-trajetoria': ['aula-0916'],
+  '01-curriculo': ['aula-0921'],
+  '02-hipoteses': ['aula-0923'],
+  '02-analises': ['aula-0925', 'aula-0928'],
+  '02-indicadores': ['aula-0928', 'aula-0930'],
+  '03-atalhos': ['aula-1002'],
+  '03-formulas': ['aula-1005', 'aula-1007', 'aula-1009'],
+  '03-paineis': ['aula-1009', 'aula-1014', 'aula-1016'],
+  '04-etl': ['aula-1019', 'aula-1021', 'aula-1023', 'aula-1030'],
+  '04-reshape': ['aula-1026'],
+  '04-modelos': ['aula-1026', 'aula-1028'],
+  '05-git': ['aula-1104', 'aula-1109'],
+  '05-portfolio': ['aula-1106'],
+  '06-primeiro-painel': ['aula-1111'],
+  '06-vendas': ['aula-1113'],
+  '06-dax': ['aula-1116', 'aula-1118'],
+  '07-contexto': ['aula-1125', 'aula-1127'],
+  '07-faturamento': ['aula-1123', 'aula-1127'],
+  '07-dre': ['aula-1130', 'aula-1202'],
+  '08-ambiente': ['aula-1202', 'aula-1209', 'aula-1211'],
+  '08-select': ['aula-1204', 'aula-1207', 'aula-1209'],
+  '08-filtros': ['aula-1211'],
+  '08-agregacao': ['aula-1214'],
+  '08-joins': ['aula-1216'],
+};

@@ -9,7 +9,9 @@ npm run build
 npm run preview
 ```
 
-A prévia usa `http://127.0.0.1:4173/`. Também é possível abrir `dist/index.html` diretamente no navegador. O build usa Node.js e gera em `dist/` os arquivos que podem ser hospedados como site estático.
+A prévia usa `http://127.0.0.1:4173/` e serve os mesmos caminhos curtos das aulas, além da página 404. O build usa Node.js e gera em `dist/` os arquivos que podem ser hospedados como site estático.
+
+A busca e os filtros podem ser compartilhados pelo endereço da página. Os termos são combinados e as aspas permitem procurar uma frase. O cronograma e a capa leem as marcações do mesmo armazenamento local.
 
 ## Atualizar o conteúdo
 

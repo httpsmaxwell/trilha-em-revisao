@@ -3,65 +3,173 @@ function normalize(value) {
 }
 
 const labels = {
-  aula: ['aula encontrada', 'aulas encontradas', 'Nenhuma aula encontrada.'],
-  assunto: ['assunto encontrado', 'assuntos encontrados', 'Nenhum assunto encontrado.'],
-  referência: ['referência encontrada', 'referências encontradas', 'Nenhuma referência encontrada.'],
+  aula: ['aula encontrada', 'aulas encontradas', 'Nenhuma aula encontrada.', 'aula'],
+  assunto: ['assunto encontrado', 'assuntos encontrados', 'Nenhum assunto encontrado.', 'assunto'],
+  referência: ['referência encontrada', 'referências encontradas', 'Nenhuma referência encontrada.', 'referencia'],
 };
+const fieldParams = { module: 'modulo', mode: 'modalidade', type: 'tipo' };
 const filters = new Map();
 
+function textNodes(element) {
+  const nodes = [];
+  if (!element) return nodes;
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  return nodes;
+}
+
+function readTerms(value) {
+  const terms = [...normalize(value).matchAll(/"([^"]+)"|[^\s"]+/g)]
+    .map(([word, phrase]) => (phrase ?? word).trim().replace(/\s+/g, ' '))
+    .filter(Boolean);
+  return [...new Set(terms)];
+}
+
+function titleFragments(element) {
+  return textNodes(element.querySelector('summary, h3, h2')).map((node) => {
+    let normalized = '';
+    const offsets = [];
+    for (const { 0: part, index } of node.data.matchAll(/\P{Mark}\p{Mark}*|\p{Mark}+/gu)) {
+      const value = normalize(part);
+      normalized += value;
+      for (let offset = 0; offset < value.length; offset++) offsets.push([index, index + part.length]);
+    }
+    return { node, normalized, offsets, wrapper: null };
+  });
+}
+
+function highlightTitle(fragments, terms) {
+  for (const fragment of fragments) {
+    const { node, normalized, offsets } = fragment;
+    if (fragment.wrapper) {
+      fragment.wrapper.replaceWith(node);
+      fragment.wrapper = null;
+    }
+    const ranges = [];
+    for (const term of terms) {
+      for (let start = normalized.indexOf(term); start !== -1; start = normalized.indexOf(term, start + term.length)) {
+        ranges.push([offsets[start][0], offsets[start + term.length - 1][1]]);
+      }
+    }
+    if (!ranges.length) continue;
+    ranges.sort(([a], [b]) => a - b);
+    const wrapper = document.createElement('span');
+    node.replaceWith(wrapper);
+    let cursor = 0;
+    for (let index = 0; index < ranges.length; index++) {
+      const [start, firstEnd] = ranges[index];
+      let end = firstEnd;
+      while (ranges[index + 1]?.[0] <= end) {
+        index++;
+        end = Math.max(end, ranges[index][1]);
+      }
+      wrapper.append(node.data.slice(cursor, start));
+      const mark = document.createElement('mark');
+      mark.textContent = node.data.slice(start, end);
+      wrapper.append(mark);
+      cursor = end;
+    }
+    wrapper.append(node.data.slice(cursor));
+    fragment.wrapper = wrapper;
+  }
+}
+
 for (const section of document.querySelectorAll('[data-filter]')) {
-  const input = section.querySelector('input');
-  const selects = [...section.querySelectorAll('select')];
   const panel = section.querySelector('[data-search]');
-  const status = section.querySelector('[role="status"]');
-  const clear = section.querySelector('button');
-  const label = section.dataset.filter;
+  const input = panel.querySelector('input');
+  const selects = [...panel.querySelectorAll('select[data-field]')];
+  const status = panel.querySelector('[role="status"]');
+  const clear = panel.querySelector('.clear-search');
+  const emptyState = section.querySelector('[data-empty]');
+  const [singular, plural, empty, queryParam] = labels[section.dataset.filter];
   const groups = [...section.querySelectorAll('[data-group]')];
   const holidays = [...section.querySelectorAll('[data-holiday]')];
   const entries = [...section.querySelectorAll('[data-entry]')].map((element) => ({
     element,
-    search: normalize(`${element.querySelector('summary')?.textContent || element.textContent} ${element.dataset.keywords || ''}`),
+    search: normalize([
+      ...textNodes(element.querySelector('summary') || element).map(({ data }) => data),
+      element.dataset.keywords || '',
+    ].join(' ')).replace(/\s+/g, ' '),
+    title: titleFragments(element),
   }));
 
   function filter() {
-    const query = normalize(input.value).trim();
-    const terms = query ? query.split(/\s+/) : [];
+    const terms = readTerms(input.value);
     const active = selects.filter(({ value }) => value);
-    const [singular, plural, empty] = labels[label];
     let matches = 0;
-    for (const { element, search } of entries) {
+    for (const { element, search, title } of entries) {
       const match = terms.every((term) => search.includes(term)) &&
         active.every(({ dataset, value }) => element.dataset[dataset.field] === value);
       element.hidden = !match;
+      highlightTitle(title, match ? terms : []);
       matches += Number(match);
     }
     for (const holiday of holidays) {
-      holiday.hidden = Boolean(query) || active.some(({ dataset, value }) => holiday.dataset[dataset.field] !== value);
+      holiday.hidden = terms.length > 0 || active.some(({ dataset, value }) => holiday.dataset[dataset.field] !== value);
     }
     for (const group of groups) {
       group.hidden = !group.querySelector('[data-entry]:not([hidden]), [data-holiday]:not([hidden])');
       const transition = group.querySelector('.transition-note');
-      if (transition) transition.hidden = Boolean(query || active.length);
+      if (transition) transition.hidden = terms.length > 0 || active.length > 0;
     }
     clear.hidden = input.value.length === 0 && active.length === 0;
-    status.textContent = matches === 0 ? empty : `${matches} ${matches === 1 ? singular : plural}.`;
+    if (emptyState) emptyState.hidden = matches > 0;
+    const summary = matches === 0 ? empty : matches + ' ' + (matches === 1 ? singular : plural) + '.';
+    if (status.textContent !== summary) status.textContent = summary;
   }
 
-  function reset() {
-    input.value = '';
-    for (const select of selects) select.value = '';
+  function readUrl() {
+    const { searchParams } = new URL(window.location.href);
+    input.value = searchParams.get(queryParam) || '';
+    for (const select of selects) {
+      const value = searchParams.get(fieldParams[select.dataset.field]);
+      select.value = [...select.options].some((option) => option.value === value) ? value : '';
+    }
     filter();
   }
 
-  input.addEventListener('input', filter);
-  for (const select of selects) select.addEventListener('change', filter);
-  clear.addEventListener('click', () => {
-    input.focus();
-    reset();
-  });
-  filters.set(section, { filter, reset });
+  function syncUrl() {
+    const url = new URL(window.location.href);
+    const states = [
+      [queryParam, input.value.trim()],
+      ...selects.map((select) => [fieldParams[select.dataset.field], select.value]),
+    ];
+    let changed = false;
+    for (const [key, value] of states) {
+      if (value && url.searchParams.get(key) !== value) {
+        url.searchParams.set(key, value);
+        changed = true;
+      } else if (!value && url.searchParams.has(key)) {
+        url.searchParams.delete(key);
+        changed = true;
+      }
+    }
+    if (changed) history.replaceState(history.state, '', url);
+  }
+
+  function update() {
+    filter();
+    syncUrl();
+  }
+
+  function reset(query = '') {
+    input.value = query;
+    for (const select of selects) select.value = '';
+    update();
+  }
+
+  input.addEventListener('input', update);
+  for (const select of selects) select.addEventListener('change', update);
+  for (const button of [clear, ...section.querySelectorAll('[data-clear-empty], [data-search-suggestion]')]) {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      input.focus();
+      reset(button.dataset.searchSuggestion || '');
+    });
+  }
+  filters.set(section, { readUrl, reset });
   panel.hidden = false;
-  filter();
+  readUrl();
 }
 
 const mobile = window.matchMedia('(max-width: 740px)');
@@ -74,13 +182,24 @@ function revealLinkedEntry() {
     if (link.hash === hash) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
-  const entry = document.getElementById(hash.slice(1));
+  let id = hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    return;
+  }
+  const canonical = /^[rs]\d{2}$/i.test(id) ? id.toUpperCase() : id;
+  const entry = document.getElementById(canonical);
   if (!entry?.matches('[data-entry], [data-group]')) return;
   const hidden = entry.closest('[hidden]');
   const details = entry.querySelector(':scope > details');
   const needsScroll = hidden || (details && !details.open);
   if (hidden) filters.get(entry.closest('[data-filter]'))?.reset();
   if (details) details.open = true;
+  if (canonical !== id) {
+    window.location.replace('#' + canonical);
+    return;
+  }
   if (needsScroll) entry.scrollIntoView();
 }
 
@@ -90,16 +209,18 @@ if (menu) {
   updateMenu();
   menu.addEventListener('click', (event) => {
     const link = event.target.closest('a');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link?.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (mobile.matches) menu.open = false;
     if (link.hash === window.location.hash) revealLinkedEntry();
     document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
   });
 }
 
-window.addEventListener('hashchange', revealLinkedEntry);
-window.addEventListener('pageshow', () => {
-  for (const { filter } of filters.values()) filter();
+function restoreFilters() {
+  for (const { readUrl } of filters.values()) readUrl();
   revealLinkedEntry();
-});
+}
+window.addEventListener('hashchange', revealLinkedEntry);
+window.addEventListener('popstate', restoreFilters);
+window.addEventListener('pageshow', restoreFilters);
 revealLinkedEntry();

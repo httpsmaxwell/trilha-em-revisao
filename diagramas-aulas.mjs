@@ -3,6 +3,12 @@ function number(value) {
 }
 
 const diagrams = {
+  'aula-0930': {
+    title: 'Atingimento da meta por loja',
+    caption: 'As três barras têm a mesma escala. O resultado da rede compara R$ 28 mil realizados com R$ 30 mil de meta.',
+    bars: (rows) => [{ label: 'Percentual da meta (0% a 120%)', max: 120,
+      values: rows.map(([shop, , , rate]) => [shop, number(rate), rate]) }],
+  },
   'aula-0923': {
     title: 'De quem vieram os 75%?',
     caption: 'Cada faixa usa os 200 atendimentos como escala. O percentual de satisfação usa apenas as 40 respostas.',
@@ -52,6 +58,12 @@ const diagrams = {
     cards: (rows) => rows.map(([label, calculation, result], index) =>
       [label, result, ['Quanto entrou em pedidos?', 'Qual foi a receita por pedido?', 'Quanto da meta foi alcançado?'][index] + ' ' + calculation]),
   },
+  'aula-1123': {
+    title: 'Uma nota fiscal, duas linhas de itens',
+    caption: 'A chave A-018 se repete. Os itens são distintos e seus valores somam R$ 150.',
+    cards: (rows) => rows.map(([document, item, product, value]) =>
+      [`${document} · Item ${item}`, product, value]),
+  },
   'aula-1125': {
     title: 'De valor por linha à participação de agosto',
     caption: 'SUMX soma os valores calculados linha a linha. A participação retira o filtro de categoria do denominador, preservando agosto.',
@@ -80,6 +92,14 @@ const diagrams = {
       ['LEFT JOIN', rows.map(([workshop, registration]) => `${workshop} · ${registration}`)],
       ['INNER JOIN', rows.filter(([, registration]) => registration !== 'NULL')
         .map(([workshop, registration]) => `${workshop} · ${registration}`)],
+    ],
+  },
+  'aula-1209': {
+    title: 'O que muda quando selecionamos outra coluna?',
+    caption: 'DISTINCT considera a combinação das colunas retornadas. Em Primavera, Biblioteca e Escola formam dois pares diferentes.',
+    cards: (rows) => [
+      ['Bairro', [...new Set(rows.map(([area]) => area))]],
+      ['Bairro e tipo de local', rows.map(([area, place]) => `${area} · ${place}`)],
     ],
   },
   'aula-1023': {

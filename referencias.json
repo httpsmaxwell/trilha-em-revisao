@@ -187,6 +187,7 @@
   {
     "code": "R20",
     "title": "Atalhos Essências do Excel",
+    "tituloPublico": "Atalhos essenciais do Excel",
     "type": "Material",
     "module": "03",
     "publication": "02/10",
@@ -231,6 +232,7 @@
   {
     "code": "R25",
     "title": "Exercício de Formulas e Funções",
+    "tituloPublico": "Exercício de fórmulas e funções",
     "type": "Trabalho",
     "module": "03",
     "attachment": "anexo não visível",
@@ -453,6 +455,7 @@
   {
     "code": "R50",
     "title": "Aula 03 - Github",
+    "tituloPublico": "Aula 03 · GitHub",
     "type": "Material",
     "module": "05",
     "publication": "09/11",
@@ -502,6 +505,7 @@
   {
     "code": "R55",
     "title": "Aulas Gravadas Youtube de Apoio Power BI",
+    "tituloPublico": "Aulas gravadas de apoio ao Power BI no YouTube",
     "type": "Material",
     "module": "06",
     "author": "Carlos Eduardo Vollrath",
@@ -542,6 +546,7 @@
   {
     "code": "R59",
     "title": "Aula 02 - Base de Dados Publicas",
+    "tituloPublico": "Aula 02 · Bases de dados públicas",
     "type": "Material",
     "module": "06",
     "author": "Carlos Eduardo Vollrath",
@@ -796,6 +801,7 @@
   {
     "code": "R86",
     "title": "Silde Aula 05",
+    "tituloPublico": "Slide da Aula 05 · Relacionamentos e JOINs",
     "type": "Material",
     "module": "08",
     "publication": "16/12",
@@ -819,7 +825,7 @@
     "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
     "publication": "29/09",
     "attachment": "Cronograma de projeto (Sheets)",
-    "lesson": "= S02"
+    "equivaleA": "S02"
   },
   {
     "code": "R89",
@@ -829,11 +835,12 @@
     "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
     "publication": "11/09, editado 29/09",
     "attachment": "Calendário Trilha Análise de Dados.pdf (6 págs.)",
-    "lesson": "= S01"
+    "equivaleA": "S01"
   },
   {
     "code": "R90",
     "title": "Grupo do Whatsapp",
+    "tituloPublico": "Grupo do WhatsApp",
     "type": "Material",
     "module": "info",
     "author": "Nathalia Lydia Santana Braga Rodrigues da Silva",
