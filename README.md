@@ -1,6 +1,6 @@
 # Trilha em Revisão
 
-Guia de estudos da Trilha de Análise de Dados do INDT. São 38 revisões com exemplos comentados, uma sequência cronológica e um índice por assunto.
+Índice de estudos da Trilha de Análise de Dados do INDT. As 38 aulas estão agrupadas por módulo e data, com listas de assuntos para pesquisa.
 
 ## Rodar localmente
 
@@ -11,11 +11,11 @@ npm run preview
 
 A prévia usa `http://127.0.0.1:4173/`. Também é possível abrir `dist/index.html` diretamente no navegador. O build usa Node.js e gera em `dist/` os arquivos que podem ser hospedados como site estático.
 
-O [mapa editorial](mapa-de-aulas-e-assuntos.md) alimenta a sequência e o índice. Os layouts das duas aulas-piloto ficam em [aulas.mjs](aulas.mjs) e o conteúdo das outras revisões fica em [revisoes.mjs](revisoes.mjs).
+O [mapa editorial](mapa-de-aulas-e-assuntos.md) alimenta a cronologia e o índice. Os títulos, termos de pesquisa e ressalvas por aula ficam em [aulas.mjs](aulas.mjs).
 
-## Ilustrações didáticas
+## Ilustrações da versão anterior
 
-Imagens geradas com ImageGen e otimizadas para o site.
+Registro das imagens geradas para a versão anterior com explicações. O índice atual apresenta os assuntos em texto.
 
 - [Tipos de análise](public/imagens/tipos-de-analise.jpg). Prompt: “An editorial photographic still life for a premium Brazilian data literacy study guide. Overhead cafe receipt, espresso, notebook with subtle pencil line traces and small sage green translucent chart-like acrylic blocks, deep forest green desk, warm light, analog texture, meticulously composed, realistic, no legible text no letters no labels no logos. Main detail to right, dark left. Wide 3:2.”
 - [Relacionamentos e JOINs](public/imagens/relacionamentos-e-joins.jpg). Prompt: “Editorial photographic still life in same series for database relationships, overhead on pale sage green work surface. Two parallel narrow sets of ivory index cards with minimal nonverbal dot and line markings sitting side by side linked in a few places by fine vivid forest green threads, one isolated left card, visual metaphor for matching records. Slight shadows, magazine quality, no letters no words no numbers no logos. Wide landscape 3:2.”

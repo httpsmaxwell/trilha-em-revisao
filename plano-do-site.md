@@ -1,5 +1,7 @@
 # Plano do site Trilha em Revisão
 
+Registro da proposta inicial. O formato atual é um [índice de assuntos por módulo e data](README.md).
+
 **Proposta para discussão.** Trilha em Revisão é o nome de trabalho. Subtítulo proposto: Guia de estudos da Trilha de Análise de Dados do INDT. A primeira edição cobre o conteúdo estudado de 14/09 a 16/12/2026 segundo o relatório do Muse.
 
 ## Como encontrar conteúdo

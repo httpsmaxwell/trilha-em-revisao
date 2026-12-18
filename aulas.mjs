@@ -1,32 +1,41 @@
-export const pilots = {
-  'aula-0925': {
-    slug: 'tipos-de-analise',
-    area: 'Pensamento analítico',
-    title: 'Tipos de análise',
-    description: 'Transforme uma pergunta de negócio em uma análise descritiva, diagnóstica, preditiva ou prescritiva.',
-    alt: 'Mesa de cafeteria com café, recibos e materiais de anotação.',
-    content: `<h2>Uma pergunta por vez</h2><p>Imagine que você acompanha as vendas de uma cafeteria. A receita de segunda-feira caiu de R$ 1.200 para R$ 900 em relação à segunda anterior. Esse resultado abre quatro perguntas diferentes.</p>
-<div class="analysis-steps"><section><h3>Descritiva · O que aconteceu?</h3><p>A receita caiu R$ 300, ou 25%. Compare o mesmo dia da semana e mantenha o mesmo recorte de lojas e canais.</p></section><section><h3>Diagnóstica · O que ajuda a explicar a queda?</h3><p>Separe volume de pedidos e ticket médio. Se o ticket ficou estável e houve menos pedidos, compare horários, canais e categorias para investigar onde a diferença se concentrou.</p></section><section><h3>Preditiva · O que pode acontecer?</h3><p>Use o histórico de segundas-feiras comparáveis para estimar pedidos na próxima semana. Considere feriados, promoções e outras diferenças que podem mudar a previsão.</p></section><section><h3>Prescritiva · Qual ação faz sentido?</h3><p>Compare ações possíveis, como testar uma oferta à tarde, considerando margem, custo e capacidade. Defina uma métrica para avaliar o teste.</p></section></div>
-<h2>Do problema à métrica</h2><p>Defina o recorte antes de abrir a planilha. Para investigar a queda, anote a pergunta, quais lojas e períodos entram, a métrica e uma hipótese que possa ser verificada. Um padrão nos dados pode orientar a próxima investigação. Para atribuir causa, procure evidência adicional.</p>
-<h2>Exemplo comentado</h2><p>A receita passou de R$ 1.200 com 60 pedidos para R$ 900 com 45 pedidos. Dividindo a receita pela quantidade, o ticket médio foi R$ 20 nos dois dias. A diferença observada vem do volume. Para investigar a queda, o próximo passo seria comparar os pedidos por faixa de horário.</p>`,
-    references: 'Slide Tipos de Análises, gravação da aula de 25/09 e roteiro Perguntas de Negócios (R14–R16 no relatório do Muse). O caso da cafeteria desta página usa números fictícios.',
-  },
-  'aula-1216': {
-    slug: 'relacionamentos-e-joins',
-    area: 'SQL',
-    title: 'Relacionamentos e JOINs',
-    description: 'Relacione tabelas, escolha o JOIN adequado e preveja quais registros entram no resultado.',
-    alt: 'Cartões lado a lado ligados por fios, com um cartão sem par.',
-    content: `<h2>Comece pela chave</h2><p>Em um catálogo, <code>Produtos.id</code> identifica um produto. Em <code>Vendas</code>, <code>produto_id</code> aponta para esse identificador. Um produto pode aparecer em várias vendas, por isso encontrar dois registros para o mesmo produto pode ser o resultado esperado.</p>
-<div class="data-pair"><table><caption>Produtos</caption><thead><tr><th scope="col">id</th><th scope="col">nome</th></tr></thead><tbody><tr><td>1</td><td>Café</td></tr><tr><td>2</td><td>Chá</td></tr></tbody></table><table><caption>Vendas</caption><thead><tr><th scope="col">id</th><th scope="col">produto_id</th><th scope="col">valor</th></tr></thead><tbody><tr><td>10</td><td>1</td><td>12</td></tr><tr><td>11</td><td>1</td><td>18</td></tr></tbody></table></div>
-<h2>Escolha quais linhas manter</h2><ul><li><code>INNER JOIN</code> retorna as combinações com correspondência nos dois lados.</li><li><code>LEFT JOIN</code> também mantém os registros da esquerda sem par, preenchendo as colunas da direita com <code>NULL</code>.</li><li><code>RIGHT JOIN</code> mantém os registros da direita sem par. <code>FULL JOIN</code> mantém os registros sem par de ambos os lados.</li></ul>
-<pre><code>SELECT p.nome, v.id AS venda_id, v.valor
-FROM Produtos AS p
-LEFT JOIN Vendas AS v ON v.produto_id = p.id
-ORDER BY p.id, v.id;</code></pre>
-<table><caption>Resultado do LEFT JOIN</caption><thead><tr><th scope="col">nome</th><th scope="col">venda_id</th><th scope="col">valor</th></tr></thead><tbody><tr><td>Café</td><td>10</td><td>12</td></tr><tr><td>Café</td><td>11</td><td>18</td></tr><tr><td>Chá</td><td>NULL</td><td>NULL</td></tr></tbody></table>
-<h2>Confira o nível de detalhe</h2><p>O resultado tem uma linha para cada venda de Café e uma linha para Chá sem venda. Para obter uma linha por produto, agrupe pela chave e pelo nome do produto. Nesse exemplo, <code>COUNT(v.id)</code> conta zero vendas para Chá. <code>COUNT(*)</code> conta a linha que o <code>LEFT JOIN</code> preservou.</p>
-<h2>Exemplo comentado</h2><p>Para listar produtos sem venda, acrescente <code>WHERE v.id IS NULL</code> antes de <code>ORDER BY</code>. A consulta retorna Chá. O identificador de uma venda existente tem valor, então o filtro seleciona a linha preservada sem venda correspondente.</p>`,
-    references: 'Slide Relacionamentos e JOINs (R86 no relatório do Muse). As tabelas e os dados desta página são autorais.',
-  },
+// Títulos editoriais e termos de pesquisa por aula, a partir do relatório do Muse.
+export const aulas = {
+  'aula-0914': ['abertura-da-trilha', 'Aula inaugural', ['Metodologia e percurso da trilha', 'Papéis em BI, engenharia e ciência de dados', 'Ferramentas de análise de dados', 'Projetos e portfólio em dados']],
+  'aula-0916': ['carreira-em-dados', 'Carreira em dados', ['Papéis e áreas de atuação em dados', 'Competências técnicas e comportamentais', 'Perfil comportamental DISC', 'Trilhas de aprendizagem e portfólio']],
+  'aula-0918': ['mercado-e-vagas', 'Mercado, vagas e certificações', ['Analista de BI, Analytics Engineer e Data Scientist', 'Leitura de requisitos de vagas', 'Análise de lacunas de competências', 'Certificações DP-900, PL-300 e dbt']],
+  'aula-0921': ['curriculo-linkedin-star', 'Currículo, LinkedIn e método STAR', ['Currículo orientado a resultados e palavras-chave', 'Estrutura do perfil no LinkedIn', 'Networking e candidatura', 'Método STAR']],
+  'aula-0923': ['pensamento-analitico-e-critico', 'Pensamento analítico e crítico', ['Diferença entre pensamento analítico e crítico', 'Decomposição de problemas', 'Hipóteses e evidências', 'Vieses cognitivos', 'Decisão orientada por dados']],
+  'aula-0925': ['tipos-de-analise', 'Tipos de análise', ['Análise descritiva', 'Análise diagnóstica', 'Análise preditiva', 'Análise prescritiva', 'Perguntas de negócio, hipóteses e recortes de dados']],
+  'aula-0928': ['laboratorio-de-analises', 'Laboratório de análises', ['Formulação de perguntas de negócio', 'Seleção de métricas e recortes', 'Interpretação de resultados', 'Comunicação de conclusões']],
+  'aula-0930': ['indicadores-e-metas', 'Indicadores e metas da cafeteria', ['Indicadores de vendas', 'Acompanhamento de metas', 'Desempenho por unidade, produto e vendedor']],
+  'aula-1002': ['primeiros-passos-no-excel', 'Primeiros passos no Excel', ['Atalhos do Excel', 'Preenchimento Relâmpago (Flash Fill)', 'Soma com referências 3D', 'Referências estruturadas', 'Primeiro dashboard no Excel']],
+  'aula-1005': ['tabelas-dinamicas', 'Tabelas dinâmicas no Excel', ['Tabela dinâmica avançada', 'Agrupamento de dados', 'Filtros e segmentação de dados', 'Campos calculados e resumos']],
+  'aula-1007': ['formulas-e-funcoes', 'Fórmulas e funções no Excel', ['Fórmulas e funções do Excel', 'Organização de bases e tabelas', 'Filtros e classificação']],
+  'aula-1009': ['preparar-base-no-excel', 'Preparação da base no Excel', ['Fórmulas e funções no Excel', 'Preparação de bases para dashboards', 'Indicadores no Excel'], 'A gravação tem data confirmada. Os assuntos foram inferidos pela sequência do módulo.'],
+  'aula-1014': ['dashboard-de-vendas-excel', 'Dashboard de vendas no Excel', ['KPIs de vendas', 'Gráficos e tabelas de apoio', 'Storytelling com dados', 'Leitura de resultados de vendas']],
+  'aula-1016': ['dashboard-de-logistica-excel', 'Dashboard de logística no Excel', ['Indicadores de logística', 'Bases de veículos, fretes e manutenção', 'Layout e capa de dashboard', 'Apresentação de resultados']],
+  'aula-1019': ['etl-no-power-query', 'ETL no Power Query', ['Extração, transformação e carga (ETL)', 'Importação e conexão com fontes', 'Editor do Power Query e etapas aplicadas', 'Tipos de dados e limpeza inicial', 'Atualização de consultas']],
+  'aula-1021': ['transformacoes-no-power-query', 'Transformações no Power Query', ['Remoção de linhas e colunas', 'Tratamento de erros e nulos', 'Divisão e mesclagem de colunas', 'Filtros e agrupamentos', 'Colunas condicionais e personalizadas', 'Mesclar consultas (Merge)']],
+  'aula-1023': ['fluxo-de-transformacao', 'Fluxo de transformação de dados', ['Limpeza e tipos de dados', 'Divisão e mesclagem de colunas', 'Filtros e agrupamentos', 'Sequência de etapas no Power Query']],
+  'aula-1026': ['append-pivot-e-unpivot', 'Append, pivot e unpivot', ['Anexar consultas (Append)', 'Pivot e unpivot no Power Query', 'Estrutura de dados tidy', 'Modelo de vendas com fatos, dimensões e metas']],
+  'aula-1028': ['modelo-financeiro-no-power-query', 'Modelo financeiro no Power Query', ['Plano de contas', 'Contas a pagar e a receber', 'Relacionamento de lançamentos ao plano de contas', 'Preparação de dados para DRE e fluxo de caixa']],
+  'aula-1030': ['fechamento-de-power-query', 'Fechamento de Power Query', ['Revisão de ETL no Power Query', 'Aplicação do Power Query em projetos'], 'A data da gravação e o conteúdo específico do encontro são estimados.'],
+  'aula-1104': ['git-e-versionamento', 'Git e versionamento', ['Diferença entre Git e GitHub', 'Instalação, configuração e autenticação', 'Git status, add, commit e log', 'Branches, merge e conflitos', 'Rebase, stash, tags e recuperação']],
+  'aula-1106': ['portfolio-e-cor', 'Portfólio e cor na visualização', ['Portfólio de projetos no Google Sites', 'Incorporação e publicação de dashboards', 'Paletas de cores e contraste', 'Acessibilidade e storytelling visual']],
+  'aula-1109': ['github-como-portfolio', 'GitHub como portfólio', ['Perfil profissional no GitHub', 'Organização de repositórios', 'README de projetos', 'Apresentação de projetos de dados']],
+  'aula-1111': ['primeiro-dashboard-power-bi', 'Primeiro dashboard no Power BI', ['Importação e ETL no Power BI', 'Modelagem inicial e modelo estrela', 'Mapa de indicadores e KPIs', 'Visuais e cartões', 'Dados sintéticos para portfólio']],
+  'aula-1113': ['dashboard-de-vendas-power-bi', 'Dashboard de vendas no Power BI', ['Importação e tratamento no Power Query', 'Tabela fato de vendas', 'Dimensão calendário', 'Indicadores de vendas e layout do dashboard', 'Bases públicas de dados']],
+  'aula-1116': ['modelagem-e-medidas', 'Modelagem e medidas', ['Modelagem de dados no Power BI', 'Introdução a medidas DAX'], 'Assuntos prováveis segundo o Muse. O relatório não identifica material específico desta data.'],
+  'aula-1118': ['introducao-ao-dax', 'Introdução ao DAX', ['Colunas calculadas e medidas DAX', 'SUM, SWITCH e agregações', 'Contexto de filtro e CALCULATE', 'Relacionamentos no modelo', 'Introdução à inteligência de tempo']],
+  'aula-1123': ['base-fiscal-de-faturamento', 'Base fiscal de faturamento', ['Estrutura da base SD2 do Protheus', 'Campos fiscais, documentos e itens de venda', 'TES e CFOP', 'Preparação de dados para indicadores de faturamento']],
+  'aula-1125': ['contexto-de-filtro-no-dax', 'Contexto de filtro no DAX', ['Modelo estrela no Power BI', 'SUM e SUMX', 'Contexto de linha e de filtro', 'CALCULATE e REMOVEFILTERS', 'Participação no total e acumulado anual'], 'Os termos vêm do material de apoio de DAX. O relatório não confirma quais foram apresentados nesta data.'],
+  'aula-1127': ['dashboard-de-faturamento', 'Dashboard de faturamento', ['Importação e tratamento de dados fiscais', 'Modelagem dimensional e calendário', 'Medidas DAX de faturamento, contagem e ticket médio', 'Inteligência de tempo, metas e previsão', 'Design, narrativa e publicação no Power BI Service']],
+  'aula-1130': ['dre-no-power-bi', 'DRE no Power BI', ['Estrutura da Demonstração do Resultado do Exercício (DRE)', 'Máscara contábil e hierarquia de contas', 'Saldos, contas analíticas e totalizadores', 'Matriz hierárquica no Power BI', 'Medida Realizado com SELECTEDVALUE, ISINSCOPE, SWITCH, CALCULATE e REMOVEFILTERS']],
+  'aula-1202': ['transicao-dre-e-sql', 'Fechamento da DRE e ambiente SQL', ['Power BI avançado: apresentação do projeto DRE', 'SQL: instalação de SQL Server e SQL Server Management Studio (SSMS)', 'Download e restauração de ContosoRetailDW']],
+  'aula-1204': ['fundamentos-e-select', 'Fundamentos relacionais e SELECT', ['Banco de dados relacional', 'Tabelas, linhas, colunas e chaves', 'SQL para análise de dados', 'SELECT e FROM']],
+  'aula-1207': ['leitura-de-consultas-sql', 'Fundamentos de SQL', ['Revisão de tabelas, colunas e chaves', 'Consultas com SELECT'], 'Assuntos prováveis segundo o Muse. O relatório não confirma o conteúdo específico desta data.'],
+  'aula-1209': ['dbeaver-e-comandos-sql', 'DBeaver e comandos de consulta', ['Conexão ao banco com DBeaver', 'SELECT, TOP e DISTINCT', 'Aliases com AS', 'Ordenação com ORDER BY']],
+  'aula-1211': ['filtrando-dados-no-sql', 'Filtros em SQL', ['WHERE e operadores de comparação', 'AND, OR, NOT e uso de parênteses', 'BETWEEN, IN e NOT IN', 'LIKE e curingas', 'IS NULL, filtros em textos e datas']],
+  'aula-1214': ['agregacoes-e-indicadores-sql', 'Agregações e indicadores em SQL', ['COUNT, SUM, AVG, MIN e MAX', 'COUNT DISTINCT e valores nulos', 'Agrupamento com GROUP BY', 'HAVING e WHERE na ordem lógica da consulta', 'Ticket médio, duplicidades e divisão inteira']],
+  'aula-1216': ['relacionamentos-e-joins', 'Relacionamentos e JOINs', ['Chaves primárias e estrangeiras', 'Tabelas fato e dimensão', 'INNER JOIN, LEFT JOIN, RIGHT JOIN e FULL JOIN', 'Múltiplos JOINs e aliases', 'JOIN com GROUP BY', 'Cardinalidade, duplicidade e registros sem correspondência']],
 };

@@ -5,6 +5,7 @@ function normalize(value) {
 for (const section of document.querySelectorAll('[data-filter]')) {
   const input = section.querySelector('input');
   const empty = section.querySelector('[data-empty]');
+  const groups = [...section.querySelectorAll('[data-group]')];
   const entries = [...section.querySelectorAll('[data-entry]')].map((element) => ({
     element,
     search: normalize(`${element.querySelector('summary')?.textContent || element.textContent} ${element.dataset.keywords || ''}`),
@@ -17,13 +18,16 @@ for (const section of document.querySelectorAll('[data-filter]')) {
       element.hidden = !match;
       matches += Number(match);
     }
+    for (const group of groups) {
+      group.hidden = !group.querySelector('[data-entry]:not([hidden])');
+    }
     empty.hidden = matches > 0;
   });
 }
 
 function revealLinkedEntry() {
   const entry = document.getElementById(window.location.hash.slice(1));
-  if (!entry?.matches('[data-entry]')) return;
+  if (!entry?.matches('[data-entry], [data-group]')) return;
   if (entry.hidden) {
     const search = entry.closest('[data-filter]').querySelector('input');
     search.value = '';
